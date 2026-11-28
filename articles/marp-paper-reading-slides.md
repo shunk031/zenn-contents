@@ -205,7 +205,7 @@ section.debug-layout > blockquote img { width: 1284px; max-width: none; }
 
 ## コーディングエージェントとの協調運用
 
-本リポジトリでは、スライドの原稿作成をコーディングエージェントに主に任せ、人間はレビューと細部の調整を受け持つ運用を想定しています。本記事で紹介した Beyond Atomic Layouts の 21 ページのスライドも、[shunk031/slides#1](https://github.com/shunk031/slides/pull/1) で Claude Code と Codex を使って作成しました。Claude Code や Codex がスライドを編集する際の規範として、ルートディレクトリに `AGENTS.md` を配置しています。`CLAUDE.md` はこのファイルへのシンボリックリンクです。
+本リポジトリでは、スライドの原稿作成をコーディングエージェントに主に任せ、人間はレビューと細部の調整を受け持つ運用を想定しています。本記事で紹介した Beyond Atomic Layouts の 21 ページのスライドも、[shunk031/slides#1](https://github.com/shunk031/slides/pull/1) で Claude Code と Codex を使って作成しました。Claude Code や Codex がスライドを編集する際の規範として、ルートディレクトリに `AGENTS.md` を配置しています。
 
 `AGENTS.md` では、スライド本文の執筆や改稿において指定のスキル群を適用することを定めています。具体的には、技術スライドの構成や文体を整えるスキル `shunk031-writing-technical-slides` や、自然な日本語表現へ整えるスキル `natural-japanese` を指定しています。これらにより、スライド用文体や簡潔な箇条書きのルールを適用します。また、レイアウトに収める目的で具体的な対象や条件を省いたキャッチコピーへ改変しないこととしています。箇条書きの言い換えで階層が崩れた場合は具体例を子項目へ戻すことと書かれています。さらに、空のボックスや無意味な装飾を追加して、本文の下に大きな空白が残っていないかを見るレイアウト検査を回避しないことなども定めています。
 
