@@ -74,9 +74,9 @@ Quick Open の表示位置が下がり、外周の影と右端のスクロール
 
 | Before | After |
 | --- | --- |
-| ![インラインアクションが表示された Quick Search ビュー](/images/igorbabko-vscode-setup-2025/ch04-quick-search-actions-before.webp) | ![インラインアクションが非表示になった Quick Search ビュー](/images/igorbabko-vscode-setup-2025/ch04-quick-search-actions-after.webp) |
+| ![入力欄の横のアクションボタンと行のファイル・検索アイコンが表示された Quick Search ビュー](/images/igorbabko-vscode-setup-2025/ch04-quick-search-actions-before.webp) | ![ウィジェットの位置が下がり入力欄の横のアクションボタンが消えて行のファイル・検索アイコンが残った Quick Search ビュー](/images/igorbabko-vscode-setup-2025/ch04-quick-search-actions-after.webp) |
 
-Quick Search ビューの行に表示されていたインラインアクションが、左から右で非表示になります。
+Quick Search ビューでは、左にあった入力欄の横のアクションボタンが右で消え、ウィジェットの位置が下がります。一方、行のファイル・検索アイコンは残ります。
 
 | Before | After |
 | --- | --- |
