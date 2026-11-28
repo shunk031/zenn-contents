@@ -6,7 +6,7 @@ Custom UI Style 拡張機能のスタイルシート設定を活用し、影や�
 
 https://www.youtube.com/watch?v=VmFOsK7IhI4&t=739s
 
-## 設定（settings.json）
+## 設定 (settings.json)
 
 ```json
 {
@@ -33,6 +33,8 @@ https://www.youtube.com/watch?v=VmFOsK7IhI4&t=739s
 ```
 
 ## 解説
+
+スタイル適用の一括反映を前提に、ポップアップとウィジェットの装飾整理と、サイドバーとエディタ境界のフラット化を順に扱います。
 
 ### スタイル適用の一括反映
 一度の再起動で CSS のオーバーライド設定をまとめて反映させます。
@@ -93,7 +95,7 @@ Neovim の Forward Search タイトルバーが、左の Aura テーマ色から
 
 | セレクター | スタイル | 効果 |
 | --- | --- | --- |
-| `.monaco-workbench .part.editor > .content .editor-group-container > .title.title-border-bottom:after` | `display: none` | エディタグループ下部のタイトルボーダー装飾を非表示にする（本書で使うテーマではこの枠線が表示されないため見た目の変化はない） |
+| `.monaco-workbench .part.editor > .content .editor-group-container > .title.title-border-bottom:after` | `display: none` | エディタグループ下部のタイトルボーダー装飾を非表示にする (本書で使うテーマではこの枠線が表示されないため見た目の変化はない) |
 | `.monaco-scrollable-element > .shadow.top` | `display: none` | 上部のスクロールシャドウを非表示にする |
 | `.monaco-editor .scroll-decoration` | `display: none` | エディタ内のスクロール装飾を非表示にする |
 | `.sidebar` | `border: none !important` | サイドバーの境界線を非表示にする |
@@ -126,23 +128,23 @@ Neovim の Forward Search タイトルバーが、左の Aura テーマ色から
 
 | セレクター | 既定値 | 説明 |
 | --- | --- | --- |
-| `.notification-toast` | なし（親 `{}`） | 通知トーストの影を非表示にします。 |
-| `.quick-input-widget.show-file-icons` | なし（親 `{}`） | ファイルアイコン付きクイック入力ポップアップの影を非表示にします。 |
-| `.quick-input-widget` | なし（親 `{}`） | クイック入力ポップアップをビューポート上部から 25vh の位置に配置します。 |
-| `.quick-input-list .scrollbar` | なし（親 `{}`） | クイック入力リストのスクロールバーを非表示にします。 |
-| `.monaco-action-bar.quick-input-inline-action-bar` | なし（親 `{}`） | クイック入力リスト内のインラインアクションボタンを非表示にします。 |
-| `.editor-widget.find-widget` | なし（親 `{}`） | 検索ウィジェットの影を非表示にし、角丸を 4px に設定します。 |
-| `.quick-input-titlebar` | なし（親 `{}`） | クイック入力のタイトルバーの背景色を `#100B15` に設定します。 |
-| `.monaco-workbench ... .title.title-border-bottom:after` | なし（親 `{}`） | エディタグループ下部のタイトルボーダー装飾を非表示にします。 |
-| `.monaco-scrollable-element > .shadow.top` | なし（親 `{}`） | 上部エッジのスクロールシャドウを非表示にします。 |
-| `.sidebar .title-label` | なし（親 `{}`） | サイドバーのタイトルラベルの余白（パディング）をなくします。 |
-| `.sidebar` | なし（親 `{}`） | サイドバーの境界線を非表示にします。 |
-| `.monaco-workbench .monaco-list:not(.element-focused):focus:before` | なし（親 `{}`） | フォーカスされたリストの前に描画される枠線を非表示にします。 |
-| `.monaco-list-row.focused` | なし（親 `{}`） | フォーカスされたリスト行の枠線を非表示にします。 |
-| `.monaco-editor .scroll-decoration` | なし（親 `{}`） | エディタのスクロール装飾シャドウを非表示にします。 |
-| `.title-actions` | なし（親 `{}`） | タイトルアクションボタンを非表示にします。 |
-| `.title.show-file-icons .label-container .monaco-icon-label.file-icon` | なし（親 `{}`） | ファイルアイコンラベルを中央揃えにし、余白（パディング）をなくします。 |
-| `.title .monaco-icon-label:after` | なし（親 `{}`） | アイコンラベル後の末尾マージンをなくします。 |
+| `.notification-toast` | なし (親 `{}`) | 通知トーストの影を非表示にします。 |
+| `.quick-input-widget.show-file-icons` | なし (親 `{}`) | ファイルアイコン付きクイック入力ポップアップの影を非表示にします。 |
+| `.quick-input-widget` | なし (親 `{}`) | クイック入力ポップアップをビューポート上部から 25vh の位置に配置します。 |
+| `.quick-input-list .scrollbar` | なし (親 `{}`) | クイック入力リストのスクロールバーを非表示にします。 |
+| `.monaco-action-bar.quick-input-inline-action-bar` | なし (親 `{}`) | クイック入力リスト内のインラインアクションボタンを非表示にします。 |
+| `.editor-widget.find-widget` | なし (親 `{}`) | 検索ウィジェットの影を非表示にし、角丸を 4px に設定します。 |
+| `.quick-input-titlebar` | なし (親 `{}`) | クイック入力のタイトルバーの背景色を `#100B15` に設定します。 |
+| `.monaco-workbench ... .title.title-border-bottom:after` | なし (親 `{}`) | エディタグループ下部のタイトルボーダー装飾を非表示にします。 |
+| `.monaco-scrollable-element > .shadow.top` | なし (親 `{}`) | 上部エッジのスクロールシャドウを非表示にします。 |
+| `.sidebar .title-label` | なし (親 `{}`) | サイドバーのタイトルラベルの余白 (パディング) をなくします。 |
+| `.sidebar` | なし (親 `{}`) | サイドバーの境界線を非表示にします。 |
+| `.monaco-workbench .monaco-list:not(.element-focused):focus:before` | なし (親 `{}`) | フォーカスされたリストの前に描画される枠線を非表示にします。 |
+| `.monaco-list-row.focused` | なし (親 `{}`) | フォーカスされたリスト行の枠線を非表示にします。 |
+| `.monaco-editor .scroll-decoration` | なし (親 `{}`) | エディタのスクロール装飾シャドウを非表示にします。 |
+| `.title-actions` | なし (親 `{}`) | タイトルアクションボタンを非表示にします。 |
+| `.title.show-file-icons .label-container .monaco-icon-label.file-icon` | なし (親 `{}`) | ファイルアイコンラベルを中央揃えにし、余白 (パディング) をなくします。 |
+| `.title .monaco-icon-label:after` | なし (親 `{}`) | アイコンラベル後の末尾マージンをなくします。 |
 
 ## 注意点
 
@@ -152,7 +154,7 @@ Neovim の Forward Search タイトルバーが、左の Aura テーマ色から
 
 ## 追加する拡張機能
 
-本章のコミット（`.vscode/extensions.json`）での新規追加はありません。
+本章のコミット (`.vscode/extensions.json`) での新規追加はありません。
 
 ## 変更コミット
 

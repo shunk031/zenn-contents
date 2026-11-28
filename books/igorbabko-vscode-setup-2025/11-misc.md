@@ -6,7 +6,7 @@ title: "Misc"
 
 https://www.youtube.com/watch?v=VmFOsK7IhI4&t=2214s
 
-## 設定（settings.json）
+## 設定 (settings.json)
 
 ```json
 {
@@ -25,6 +25,8 @@ https://www.youtube.com/watch?v=VmFOsK7IhI4&t=2214s
 ```
 
 ## 解説
+
+UI 余白とサイドバー背景色の調整、自動保存と拡張機能通知の抑制、VS Code 本体の自動更新停止を順に扱います。
 
 ### UI 余白とサイドバー背景色の調整
 サイドバーを開いた際に左上のウィンドウ操作ボタンとタブのファイル名表示が重なる問題を防ぎ、サイドバーの背景色をエディタ背景色と統一します。
@@ -47,7 +49,7 @@ https://www.youtube.com/watch?v=VmFOsK7IhI4&t=2214s
 
 | 設定 | 値 | 既定値 | 効果 |
 | --- | --- | --- | --- |
-| `files.autoSave` | `"afterDelay"` | `"off"` | 入力後一定時間（既定の待機時間）が経過すると自動で保存する |
+| `files.autoSave` | `"afterDelay"` | `"off"` | 入力後一定時間 (既定の待機時間) が経過すると自動で保存する |
 
 | Before | After |
 | --- | --- |
@@ -100,11 +102,11 @@ VS Code の自動アップデートを無効化します。
 
 Custom UI Style によるマージン設定を正しく反映するには、VS Code の再起動が必要です。
 
-`update.mode: "none"` を設定すると、VS Code の新機能やセキュリティ更新も自動適用されなくなります。定期的に手動で更新を確認・適用する必要があります（Linux のパッケージマネージャー経由の更新は別系統です）。
+`update.mode: "none"` を設定すると、VS Code の新機能やセキュリティ更新も自動適用されなくなります。定期的に手動で更新を確認・適用する必要があります (Linux のパッケージマネージャー経由の更新は別系統です)。
 
 ## 追加する拡張機能
 
-本章のコミット（`.vscode/extensions.json`）での新規追加はありません。
+本章のコミット (`.vscode/extensions.json`) での新規追加はありません。
 
 ## 変更コミット
 

@@ -2,11 +2,11 @@
 title: "Scrollbars"
 ---
 
-エディタの水平・垂直スクロールバーを非表示にし、概要ルーラー（Overview Ruler）の境界線やカーソル表示、各種マーカー色をすべて透明化します。エディタの右端をすっきりと整理し、コード表示領域のノイズを完全に排除します。対応する動画のチャプターは [Scrollbars (30:51)](https://www.youtube.com/watch?v=VmFOsK7IhI4&t=1851s) です。
+エディタの水平・垂直スクロールバーを非表示にし、概要ルーラー (Overview Ruler) の境界線やカーソル表示、各種マーカー色をすべて透明化します。エディタの右端をすっきりと整理し、コード表示領域のノイズを完全に排除します。対応する動画のチャプターは [Scrollbars (30:51)](https://www.youtube.com/watch?v=VmFOsK7IhI4&t=1851s) です。
 
 https://www.youtube.com/watch?v=VmFOsK7IhI4&t=1851s
 
-## 設定（settings.json）
+## 設定 (settings.json)
 
 ```json
 {
@@ -33,6 +33,8 @@ https://www.youtube.com/watch?v=VmFOsK7IhI4&t=1851s
 ```
 
 ## 解説
+
+スクロールバーと概要ルーラー枠線の非表示に加え、概要ルーラーマーカー色の透明化を扱います。
 
 ### スクロールバーと概要ルーラー枠線の非表示
 スクロールバーと概要ルーラーの境界・カーソル表示を取り除き、エディタ右端をすっきりさせます。
@@ -93,37 +95,37 @@ https://www.youtube.com/watch?v=VmFOsK7IhI4&t=1851s
 | --- | --- |
 | ![書き込み出現箇所マーカーがピンク色で可視化されたルーラー拡大](/images/igorbabko-vscode-setup-2025/ch09-word-highlight-strong-before.webp) | ![書き込み出現箇所マーカーが透明化されて消えたルーラー拡大](/images/igorbabko-vscode-setup-2025/ch09-word-highlight-strong-after.webp) |
 
-左の書き込み出現箇所マーカーが右では消えます（ピンク色は可視化用の一時色です）。
+左の書き込み出現箇所マーカーが右では消えます (ピンク色は可視化用の一時色です)。
 
 | Before | After |
 | --- | --- |
 | ![選択文字列と一致する複数マーカーがピンク色で可視化されたルーラー拡大](/images/igorbabko-vscode-setup-2025/ch09-selection-highlight-before.webp) | ![選択文字列の一致マーカーが透明化されて消えたルーラー拡大](/images/igorbabko-vscode-setup-2025/ch09-selection-highlight-after.webp) |
 
-左に表示されていた選択文字列と一致する複数箇所のマーカーが、右ではすべて消えます（ピンク色は可視化用の一時色です）。
+左に表示されていた選択文字列と一致する複数箇所のマーカーが、右ではすべて消えます (ピンク色は可視化用の一時色です)。
 
 | Before | After |
 | --- | --- |
 | ![Go to Symbol in Editor の範囲マーカーがピンク色で可視化されたルーラー拡大](/images/igorbabko-vscode-setup-2025/ch09-range-highlight-before.webp) | ![Go to Symbol in Editor の範囲マーカーが透明化されて消えたルーラー拡大](/images/igorbabko-vscode-setup-2025/ch09-range-highlight-after.webp) |
 
-左に表示されていた Go to Symbol in Editor ピッカーの範囲マーカーが、右では透明になって消えます（ピンク色はマーカーを確認するための一時色です）。
+左に表示されていた Go to Symbol in Editor ピッカーの範囲マーカーが、右では透明になって消えます (ピンク色はマーカーを確認するための一時色です)。
 
 | Before | After |
 | --- | --- |
 | ![対応括弧のマーカーがピンク色で可視化されたルーラー拡大](/images/igorbabko-vscode-setup-2025/ch09-bracket-match-before.webp) | ![対応括弧のマーカーが透明化されて消えたルーラー拡大](/images/igorbabko-vscode-setup-2025/ch09-bracket-match-after.webp) |
 
-左にあった対応括弧のマーカーが右では消えます（ピンク色は可視化用の一時色です）。
+左にあった対応括弧のマーカーが右では消えます (ピンク色は可視化用の一時色です)。
 
 | Before | After |
 | --- | --- |
 | ![検索一致マーカーがピンク色で可視化されたルーラー拡大](/images/igorbabko-vscode-setup-2025/ch09-find-match-before.webp) | ![検索一致マーカーが透明化されて消えたルーラー拡大](/images/igorbabko-vscode-setup-2025/ch09-find-match-after.webp) |
 
-左に表示されていた検索一致マーカーが右では消えます（ピンク色は可視化用の一時色です）。
+左に表示されていた検索一致マーカーが右では消えます (ピンク色は可視化用の一時色です)。
 
 | Before | After |
 | --- | --- |
 | ![右端に黄色のバーと赤色のバーが表示されたルーラー拡大](/images/igorbabko-vscode-setup-2025/ch09-git-diff-markers-before.webp) | ![黄色のバーが消え、赤色のバーが残ったルーラー拡大](/images/igorbabko-vscode-setup-2025/ch09-git-diff-markers-after.webp) |
 
-左の右端に表示されていた黄色と赤色のバーのうち、右では黄色の Git マーカーが消え、赤色のエラーマーカーは残ります。この赤色のエラーマーカーは、続く比較（`editorOverviewRuler.errorForeground`）で非表示になります。なお、この比較では確認のため `scm.diffDecorations` を一時的に `all` へ戻しており、第 07 章の設定を適用した状態では Git マーカーはすでに非表示です。
+左の右端に表示されていた黄色と赤色のバーのうち、右では黄色の Git マーカーが消え、赤色のエラーマーカーは残ります。この赤色のエラーマーカーは、続く比較 (`editorOverviewRuler.errorForeground`) で非表示になります。なお、この比較では確認のため `scm.diffDecorations` を一時的に `all` へ戻しており、第 07 章の設定を適用した状態では Git マーカーはすでに非表示です。
 
 | Before | After |
 | --- | --- |
@@ -141,7 +143,7 @@ https://www.youtube.com/watch?v=VmFOsK7IhI4&t=1851s
 
 | 設定 | 既定値 | 説明 |
 | --- | --- | --- |
-| `workbench.colorCustomizations["editorOverviewRuler.wordHighlightStrongForeground"]` | テーマ依存 | 概要ルーラー上の強力な単語ハイライト色を設定します。透明（`#0000`）でマークを非表示にします。 |
+| `workbench.colorCustomizations["editorOverviewRuler.wordHighlightStrongForeground"]` | テーマ依存 | 概要ルーラー上の強力な単語ハイライト色を設定します。透明 (`#0000`) でマークを非表示にします。 |
 | `workbench.colorCustomizations["editorOverviewRuler.selectionHighlightForeground"]` | テーマ依存 | 概要ルーラー上の選択ハイライト色を設定します。透明でマークを非表示にします。 |
 | `workbench.colorCustomizations["editorOverviewRuler.rangeHighlightForeground"]` | テーマ依存 | 概要ルーラー上の範囲ハイライト色を設定します。透明でマークを非表示にします。 |
 | `workbench.colorCustomizations["editorOverviewRuler.wordHighlightForeground"]` | テーマ依存 | 概要ルーラー上の単語ハイライト色を設定します。透明でマークを非表示にします。 |
@@ -161,11 +163,11 @@ https://www.youtube.com/watch?v=VmFOsK7IhI4&t=1851s
 
 ## 注意点
 
-スクロールバーや概要ルーラーマーカーをすべて非表示にすると、ファイル全体における現在のスクロール位置や、エラー・警告・検索一致の発生場所を画面右端で視覚的に把握できなくなります。エラーや警告を確認する場合は、問題パネルや診断へのジャンプショートカット（`F8` または `Shift+F8`）を利用する必要があります。
+スクロールバーや概要ルーラーマーカーをすべて非表示にすると、ファイル全体における現在のスクロール位置や、エラー・警告・検索一致の発生場所を画面右端で視覚的に把握できなくなります。エラーや警告を確認する場合は、問題パネルや診断へのジャンプショートカット (`F8` または `Shift+F8`) を利用する必要があります。
 
 ## 追加する拡張機能
 
-本章のコミット（`.vscode/extensions.json`）での新規追加はありません。
+本章のコミット (`.vscode/extensions.json`) での新規追加はありません。
 
 ## 変更コミット
 

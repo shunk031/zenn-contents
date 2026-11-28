@@ -6,7 +6,7 @@ title: "Guides and Highlights"
 
 https://www.youtube.com/watch?v=VmFOsK7IhI4&t=1565s
 
-## 設定（settings.json）
+## 設定 (settings.json)
 
 ```json
 {
@@ -24,6 +24,8 @@ https://www.youtube.com/watch?v=VmFOsK7IhI4&t=1565s
 
 ## 解説
 
+相対行番号とインデント幅の統一に続けて、ガイドラインとハイライトの排除を取り上げます。
+
 ### 相対行番号とインデント幅の統一
 行番号を現在行からの相対表示に切り替え、インデント幅をスペース 2 文字に統一します。
 
@@ -33,7 +35,7 @@ https://www.youtube.com/watch?v=VmFOsK7IhI4&t=1565s
 | `editor.tabSize` | `2` | `4` | タブ幅をスペース 2 文字にする |
 | `editor.detectIndentation` | `false` | `true` | ファイルごとのインデント自動推測を無効化し、設定したインデント幅を一律に適用する |
 
-動画では Vim キーバインドにおける上下移動（方向と行数の指定）をスムーズに行うために相対行番号を採用しています。
+動画では Vim キーバインドにおける上下移動 (方向と行数の指定) をスムーズに行うために相対行番号を採用しています。
 
 | Before | After |
 | --- | --- |
@@ -88,7 +90,7 @@ https://www.youtube.com/watch?v=VmFOsK7IhI4&t=1565s
 | `editor.detectIndentation` | `true` | ファイルを開いた際にインデント幅を自動検出するかを制御します。`false` で設定値を一律適用します。 |
 | `editor.showFoldingControls` | `"mouseover"` | ガターのコード折りたたみ矢印の表示を制御します。`never` で常に非表示にします。 |
 | `editor.guides.indentation` | `true` | インデントの垂直ガイド線の表示を制御します。`false` で非表示にします。 |
-| `editor.renderWhitespace` | `"selection"` | 空白文字（スペースやタブ）の記号描画を制御します。`none` で非表示にします。 |
+| `editor.renderWhitespace` | `"selection"` | 空白文字 (スペースやタブ) の記号描画を制御します。`none` で非表示にします。 |
 | `editor.renderLineHighlight` | `"line"` | カーソルが存在する現在行の強調表示を制御します。`none` で非表示にします。 |
 | `editor.occurrencesHighlight` | `"singleFile"` | カーソルが当たっているシンボルの出現箇所のハイライトを制御します。`off` で非表示にします。 |
 | `editor.selectionHighlight` | `true` | 選択中のテキストと一致する他箇所のハイライトを制御します。`false` で非表示にします。 |
@@ -103,7 +105,7 @@ https://www.youtube.com/watch?v=VmFOsK7IhI4&t=1565s
 
 ## 追加する拡張機能
 
-本章のコミット（`.vscode/extensions.json`）での新規追加はありません。
+本章のコミット (`.vscode/extensions.json`) での新規追加はありません。
 
 ## 変更コミット
 

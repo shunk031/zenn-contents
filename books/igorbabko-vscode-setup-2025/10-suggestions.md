@@ -6,7 +6,7 @@ title: "Suggestions"
 
 https://www.youtube.com/watch?v=VmFOsK7IhI4&t=1991s
 
-## 設定（settings.json）
+## 設定 (settings.json)
 
 ```json
 {
@@ -27,12 +27,14 @@ https://www.youtube.com/watch?v=VmFOsK7IhI4&t=1991s
 
 ## 解説
 
+自動提案の抑制と手動呼び出し、Tab 補完・スニペット・Emmet 展開、選択中補完アイテムの配色を順に取り上げます。
+
 ### 自動提案の抑制と手動呼び出し
 コード入力中に補完リストが自動で頻繁に開くのを防ぎます。
 
 | 設定 | 値 | 既定値 | 効果 |
 | --- | --- | --- | --- |
-| `editor.quickSuggestions.other` | `"off"` | `"on"` | 通常テキスト入力時のクイック提案を無効化する（コメントや文字列の既定値 `"off"` はそのまま維持） |
+| `editor.quickSuggestions.other` | `"off"` | `"on"` | 通常テキスト入力時のクイック提案を無効化する (コメントや文字列の既定値 `"off"` はそのまま維持) |
 | `editor.suggestOnTriggerCharacters` | `false` | `true` | `.` などのトリガー文字を入力した際の自動提案をオフにする |
 
 動画では、自動表示を使わず必要なときだけショートカットキーで手動表示します。手動呼び出しの既定ショートカットキーは、macOS で `⌃Space`、Windows や Linux で `Ctrl+Space` です。
@@ -118,11 +120,11 @@ Emmet の効果だけを切り分けるため左右とも Tab 補完をオフに
 
 ## 注意点
 
-自動補完ポップアップを抑制すると、文字入力中に自動で候補一覧が開かなくなります。候補一覧を表示して選択したい場合は、補完呼び出しショートカット（macOS の既定値は `⌃Space`、Windows / Linux は `Ctrl+Space`）を手動で押す必要があります。
+自動補完ポップアップを抑制すると、文字入力中に自動で候補一覧が開かなくなります。候補一覧を表示して選択したい場合は、補完呼び出しショートカット (macOS の既定値は `⌃Space`、Windows / Linux は `Ctrl+Space`) を手動で押す必要があります。
 
 ## 追加する拡張機能
 
-本章のコミット（`.vscode/extensions.json`）での新規追加はありません。
+本章のコミット (`.vscode/extensions.json`) での新規追加はありません。
 
 ## 変更コミット
 

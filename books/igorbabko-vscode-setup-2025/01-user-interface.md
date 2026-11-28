@@ -2,11 +2,11 @@
 title: "User interface"
 ---
 
-カラーテーマを適用し、アクティビティバーやステータスバー、ミニマップなどの周辺 UI を非表示にして画面を整理します。キーボードショートカット主体の操作を前提に、コードのみに集中できる最小限（= ミニマル）な作業環境を整えることが目的です。対応する動画のチャプターは [Color theme and UI (00:00)](https://www.youtube.com/watch?v=VmFOsK7IhI4&t=0s) です。
+カラーテーマを適用し、アクティビティバーやステータスバー、ミニマップなどの周辺 UI を非表示にして画面を整理します。キーボードショートカット主体の操作を前提に、コードのみに集中できる最小限 (= ミニマル) な作業環境を整えることが目的です。対応する動画のチャプターは [Color theme and UI (00:00)](https://www.youtube.com/watch?v=VmFOsK7IhI4&t=0s) です。
 
 https://www.youtube.com/watch?v=VmFOsK7IhI4&t=0s
 
-## 設定（settings.json）
+## 設定 (settings.json)
 
 ```json
 {
@@ -23,6 +23,8 @@ https://www.youtube.com/watch?v=VmFOsK7IhI4&t=0s
 
 ## 解説
 
+カラーテーマの選択から始め、ワークベンチ UI の最小化と、起動画面やエディタ補助機能の整理を順に扱います。
+
 ### カラーテーマの選択
 落ち着いたトーンの配色を適用します。
 
@@ -30,7 +32,7 @@ https://www.youtube.com/watch?v=VmFOsK7IhI4&t=0s
 | --- | --- | --- | --- |
 | `workbench.colorTheme` | `"Aura Dracula Spirit (Soft)"` | `"Default Dark Modern"` | [Aura Dracula Spirit](https://marketplace.visualstudio.com/items?itemName=josemurilloc.aura-spirit-dracula) の Soft バリアントを適用する |
 
-設定の編集はコマンドパレット（macOS では `⌘⇧P`、Windows では `Ctrl+Shift+P`）から User Settings (JSON) を開いて行います。編集した設定はファイルを保存することでエディタに反映されます。
+設定の編集はコマンドパレット (macOS では `⌘⇧P`、Windows では `Ctrl+Shift+P`) から User Settings (JSON) を開いて行います。編集した設定はファイルを保存することでエディタに反映されます。
 
 | Before | After |
 | --- | --- |
@@ -60,7 +62,7 @@ https://www.youtube.com/watch?v=VmFOsK7IhI4&t=0s
 | --- | --- | --- | --- |
 | `workbench.startupEditor` | `"none"` | `"welcomePage"` | 起動時の「ようこそ」画面を非表示にする |
 | `workbench.tips.enabled` | `false` | `true` | 空画面に表示されるショートカット案内などのヒントを非表示にする |
-| `editor.minimap.enabled` | `false` | `true` | エディタ右側のコード縮小表示（ミニマップ）を非表示にする |
+| `editor.minimap.enabled` | `false` | `true` | エディタ右側のコード縮小表示 (ミニマップ) を非表示にする |
 | `breadcrumbs.enabled` | `false` | `true` | 上部のパンくずリストを非表示にする |
 
 | Before | After |
@@ -91,12 +93,12 @@ https://www.youtube.com/watch?v=VmFOsK7IhI4&t=0s
 | `workbench.statusBar.visible` | `true` | ステータスバーの表示・非表示を切り替えます。`false` で非表示にします。 |
 | `workbench.startupEditor` | `"welcomePage"` | 起動時に開くエディタを設定します。`none` で「ようこそ」画面を表示しません。 |
 | `workbench.tips.enabled` | `true` | 空の起動画面に表示されるショートカット案内などのヒント表示を切り替えます。`false` で非表示にします。 |
-| `editor.minimap.enabled` | `true` | エディタのミニマップ（コード縮小表示）の表示・非表示を切り替えます。`false` で非表示にします。 |
-| `breadcrumbs.enabled` | `true` | エディタ上部のパンくずリスト（ファイルやシンボルの階層表示）の表示・非表示を切り替えます。`false` で非表示にします。 |
+| `editor.minimap.enabled` | `true` | エディタのミニマップ (コード縮小表示) の表示・非表示を切り替えます。`false` で非表示にします。 |
+| `breadcrumbs.enabled` | `true` | エディタ上部のパンくずリスト (ファイルやシンボルの階層表示) の表示・非表示を切り替えます。`false` で非表示にします。 |
 
 ## 注意点
 
-ステータスバーを非表示にすると、現在の Git ブランチ名やワークスペースの状態情報などが常時確認できなくなります。ステータスバーを再度表示したい場合は、設定値を `true` に戻すか、メニューバーの「View（表示）」>「Appearance（外観）」>「Status Bar（ステータスバー）」から切り替えます。
+ステータスバーを非表示にすると、現在の Git ブランチ名やワークスペースの状態情報などが常時確認できなくなります。ステータスバーを再度表示したい場合は、設定値を `true` に戻すか、メニューバーの「View (表示)」>「Appearance (外観)」>「Status Bar (ステータスバー)」から切り替えます。
 
 `settings.json` の編集内容は、ファイルを保存した時点でエディタに反映されます。
 

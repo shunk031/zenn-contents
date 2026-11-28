@@ -6,7 +6,7 @@ title: "Window"
 
 https://www.youtube.com/watch?v=VmFOsK7IhI4&t=478s
 
-## 設定（settings.json）
+## 設定 (settings.json)
 
 ```json
 {
@@ -29,12 +29,14 @@ https://www.youtube.com/watch?v=VmFOsK7IhI4&t=478s
 
 ## 解説
 
+ウィンドウズームとタイトルバーの構成に加え、Custom UI Style によるウィンドウ操作ボタンと余白の調整を扱います。
+
 ### ウィンドウズームとタイトルバーの構成
 画面全体のズーム倍率を調整し、ネイティブスタイルのタイトルバーとウィンドウ操作ボタンの位置を整えます。
 
 | 設定 | 値 | 既定値 | 効果 |
 | --- | --- | --- | --- |
-| `window.zoomLevel` | `3` | `0` | 画面全体のズーム倍率を上げる（動画では画面収録で見やすくするために設定） |
+| `window.zoomLevel` | `3` | `0` | 画面全体のズーム倍率を上げる (動画では画面収録で見やすくするために設定) |
 | `window.customTitleBarVisibility` | `"never"` | `"auto"` | カスタムタイトルバーを非表示にする |
 | `window.titleBarStyle` | `"native"` | `"custom"` | ネイティブスタイルのタイトルバーを使用する |
 | `custom-ui-style.electron.titleBarStyle` | `"hiddenInset"` | — | Electron のタイトルバースタイルを `hiddenInset` にする |
@@ -71,19 +73,19 @@ Dank Mono は有料フォントのため、本節ではスクリーンショッ�
 | `window.zoomLevel` | `0` | UI 全体のズーム倍率を設定します。 |
 | `window.customTitleBarVisibility` | `"auto"` | カスタムタイトルバーの表示を制御します。`never` で表示しません。 |
 | `window.titleBarStyle` | `"custom"` | タイトルバーのスタイルを選択します。`native` でネイティブタイトルバーを使用します。 |
-| `custom-ui-style.electron.titleBarStyle` | 親オブジェクト `{}` | Electron ウィンドウのタイトルバースタイルを設定します（`hiddenInset` を指定）。 |
-| `custom-ui-style.electron.trafficLightPosition.x` | 親オブジェクト `{}` | macOS のトラフィックライト（ウィンドウ操作ボタン）の水平位置（ピクセル）を設定します。 |
-| `custom-ui-style.electron.trafficLightPosition.y` | 親オブジェクト `{}` | macOS のトラフィックライト（ウィンドウ操作ボタン）の垂直位置（ピクセル）を設定します。 |
+| `custom-ui-style.electron.titleBarStyle` | 親オブジェクト `{}` | Electron ウィンドウのタイトルバースタイルを設定します (`hiddenInset` を指定)。 |
+| `custom-ui-style.electron.trafficLightPosition.x` | 親オブジェクト `{}` | macOS のトラフィックライト (ウィンドウ操作ボタン) の水平位置 (ピクセル) を設定します。 |
+| `custom-ui-style.electron.trafficLightPosition.y` | 親オブジェクト `{}` | macOS のトラフィックライト (ウィンドウ操作ボタン) の垂直位置 (ピクセル) を設定します。 |
 | `custom-ui-style.stylesheet[".monaco-workbench ... .title-label"]` | 親オブジェクト `{}` | エディタグループのタイトルラベルに左パディング 60px を追加し、ウィンドウボタンとの重なりを防ぎます。 |
 | `custom-ui-style.font.sansSerif` | `""` | 拡張機能全体で使用するサンセリフフォントを設定します。 |
 
 ## 注意点
 
-Custom UI Style 拡張機能は、VS Code 本体の内部ファイル（CSS や JavaScript）を直接書き換えてスタイルを適用します。設定変更を反映するには VS Code の再起動、またはコマンドパレットから `Custom UI Style: Reload` を実行する必要があります。
+Custom UI Style 拡張機能は、VS Code 本体の内部ファイル (CSS や JavaScript) を直接書き換えてスタイルを適用します。設定変更を反映するには VS Code の再起動、またはコマンドパレットから `Custom UI Style: Reload` を実行する必要があります。
 
-指定したフォント（Dank Mono）があらかじめ OS にインストールされていない場合、フォント設定は正しく反映されません。
+指定したフォント (Dank Mono) があらかじめ OS にインストールされていない場合、フォント設定は正しく反映されません。
 
-スタイルシートのセレクターを変更・検証したい場合は、Developer Tools（macOS では `⌥⌘I`、またはコマンドパレットの `Toggle Developer Tools`）を開いて要素を検証できます。
+スタイルシートのセレクターを変更・検証したい場合は、Developer Tools (macOS では `⌥⌘I`、またはコマンドパレットの `Toggle Developer Tools`) を開いて要素を検証できます。
 
 ## 追加する拡張機能
 

@@ -6,7 +6,7 @@ title: "Cursor"
 
 https://www.youtube.com/watch?v=VmFOsK7IhI4&t=1025s
 
-## 設定（settings.json）
+## 設定 (settings.json)
 
 ```json
 {
@@ -23,6 +23,8 @@ https://www.youtube.com/watch?v=VmFOsK7IhI4&t=1025s
 ```
 
 ## 解説
+
+カーソル形状と点滅の無効化、マルチカーソルの修飾キー、グラデーションと配色の調整を順に取り上げます。
 
 ### カーソル形状と点滅の無効化
 文字入力やコード参照中にカーソルを見失いにくくするため、形状と点滅動作を変更します。
@@ -60,7 +62,7 @@ https://www.youtube.com/watch?v=VmFOsK7IhI4&t=1025s
 設定前では Option クリックで 3 つのカーソルが作られますが、設定後に Option クリックすると 1 つに留まり、Command クリックで 3 つのカーソルが作られます。
 
 ### グラデーションと配色の調整
-カーソルにグラデーション背景を適用し、重なる文字の視認性（コントラスト）を確保します。
+カーソルにグラデーション背景を適用し、重なる文字の視認性 (コントラスト) を確保します。
 
 | 設定 | 値 | 効果 |
 | --- | --- | --- |
@@ -87,7 +89,7 @@ https://www.youtube.com/watch?v=VmFOsK7IhI4&t=1025s
 | --- | --- | --- |
 | `custom-ui-style.stylesheet[".monaco-editor .cursors-layer .cursor"]` | 親オブジェクト `{}` | エディタカーソルにピンクから紫への線形グラデーション背景を適用します。 |
 | `editor.multiCursorModifier` | `"alt"` | クリックでカーソルを追加する際の修飾キーを設定します。`ctrlCmd` で macOS は Command、Windows / Linux は Control になります。 |
-| `editor.cursorBlinking` | `"blink"` | カーソルの点滅アニメーションを制御します。`solid` で点滅を無効化（常時点灯）します。 |
+| `editor.cursorBlinking` | `"blink"` | カーソルの点滅アニメーションを制御します。`solid` で点滅を無効化 (常時点灯) します。 |
 | `editor.cursorStyle` | `"line"` | カーソルの形状を設定します。`block` でブロック型にします。 |
 | `workbench.colorCustomizations["editorCursor.background"]` | テーマ依存 | エディタカーソルの背景色を設定します。`#000000` で黒色を指定します。 |
 
@@ -97,7 +99,7 @@ Custom UI Style によるカーソルのグラデーション設定を反映す�
 
 ## 追加する拡張機能
 
-本章のコミット（`.vscode/extensions.json`）での新規追加はありません。
+本章のコミット (`.vscode/extensions.json`) での新規追加はありません。
 
 ## 変更コミット
 

@@ -6,7 +6,7 @@ title: "Decorations and Hints"
 
 https://www.youtube.com/watch?v=VmFOsK7IhI4&t=1253s
 
-## 設定（settings.json）
+## 設定 (settings.json)
 
 ```json
 {
@@ -25,6 +25,8 @@ https://www.youtube.com/watch?v=VmFOsK7IhI4&t=1253s
 ```
 
 ## 解説
+
+コード装飾とコンテキスト表示の無効化、ヒント表示とポップアップの抑制、ファイル保存設定と Git 差分表示の整理を順に扱います。
 
 ### コード装飾とコンテキスト表示の無効化
 画面のノイズを減らすため、コード周辺の補助的な装飾やコンテキスト表示を無効化します。
@@ -83,7 +85,7 @@ https://www.youtube.com/watch?v=VmFOsK7IhI4&t=1253s
 | --- | --- | --- | --- |
 | `files.trimTrailingWhitespace` | `true` | `false` | ファイル保存時に行末の不要な空白を自動削除する |
 | `files.insertFinalNewline` | `true` | `false` | 保存時にファイル末尾が改行で終わるよう自動調整する |
-| `scm.diffDecorations` | `"none"` | `"all"` | エディタ左側のガター（行番号の横）に表示される Git 変更マークを非表示にする |
+| `scm.diffDecorations` | `"none"` | `"all"` | エディタ左側のガター (行番号の横) に表示される Git 変更マークを非表示にする |
 
 動画では Git の差分確認を GitHub Desktop などの外部ツールで行うため、エディタ内の差分表示を不要としています。
 
@@ -113,17 +115,17 @@ https://www.youtube.com/watch?v=VmFOsK7IhI4&t=1253s
 | `editor.hover.enabled` | `true` | マウスホバー時の型情報や説明ポップアップを制御します。`false` で非表示にします。 |
 | `files.trimTrailingWhitespace` | `false` | ファイル保存時に行末の余分な空白文字を自動削除します。`true` で有効化します。 |
 | `files.insertFinalNewline` | `false` | ファイル保存時にファイル末尾が改行で終わるよう自動調整します。`true` で有効化します。 |
-| `scm.diffDecorations` | `"all"` | ガター（行番号横）に表示される Git の変更・追加・削除マーカーを制御します。`none` で非表示にします。 |
+| `scm.diffDecorations` | `"all"` | ガター (行番号横) に表示される Git の変更・追加・削除マーカーを制御します。`none` で非表示にします。 |
 
 ## 注意点
 
 ホバーやパラメーターヒント、電球マークを無効化すると、マウス操作で型定義やリファクタリング候補を確認できなくなります。必要な場合は、上記のショートカットキーから手動で呼び出す必要があります。
 
-ガターの Git 差分マーカー（`scm.diffDecorations`）を非表示にすると、エディタ内でどの行を変更したかが視覚的に分からなくなります。Git の変更状況はソース管理ビューや外部の Git クライアントツールなどで確認する必要があります。
+ガターの Git 差分マーカー (`scm.diffDecorations`) を非表示にすると、エディタ内でどの行を変更したかが視覚的に分からなくなります。Git の変更状況はソース管理ビューや外部の Git クライアントツールなどで確認する必要があります。
 
 ## 追加する拡張機能
 
-本章のコミット（`.vscode/extensions.json`）での新規追加はありません。
+本章のコミット (`.vscode/extensions.json`) での新規追加はありません。
 
 ## 変更コミット
 

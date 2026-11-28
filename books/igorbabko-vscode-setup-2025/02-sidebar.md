@@ -6,7 +6,7 @@ title: "Sidebar"
 
 https://www.youtube.com/watch?v=VmFOsK7IhI4&t=209s
 
-## 設定（settings.json）
+## 設定 (settings.json)
 
 ```json
 {
@@ -25,6 +25,8 @@ https://www.youtube.com/watch?v=VmFOsK7IhI4&t=209s
 ```
 
 ## 解説
+
+サイドバーの配置とアイコンテーマの変更、ツリー表示とフォルダー構造の整理、操作確認ダイアログと装飾の抑制を順に取り上げます。
 
 ### サイドバーの配置とアイコンテーマ
 プライマリサイドバーの配置を右側に変更します。
@@ -59,7 +61,7 @@ Aura のカラーテーマを保ったまま、左の Seti アイコンと展開
 | --- | --- | --- | --- |
 | `workbench.tree.enableStickyScroll` | `false` | `true` | スクロール時に親フォルダー名を上部に固定するスティッキースクロールを無効化する |
 | `workbench.tree.renderIndentGuides` | `"none"` | `"onHover"` | ツリー内の垂直インデントガイドを非表示にする |
-| `workbench.tree.indent` | `8` | `8` | ツリービューの階層間のインデント幅をピクセル単位で設定する（既定値と同じため見た目の変化はない） |
+| `workbench.tree.indent` | `8` | `8` | ツリービューの階層間のインデント幅をピクセル単位で設定する (既定値と同じため見た目の変化はない) |
 | `explorer.compactFolders` | `false` | `true` | 子フォルダーが 1 つだけの場合のコンパクト表示を解除する |
 
 | Before | After |
@@ -118,14 +120,14 @@ Aura のカラーテーマを保ったまま、左の Seti アイコンと展開
 | `workbench.sideBar.location` | `"left"` | プライマリサイドバーの配置位置を制御します。`right` で右側に配置します。 |
 | `workbench.iconTheme` | `"vs-seti"` | ファイルやフォルダーに使用するアイコンテーマを選択します。 |
 | `material-icon-theme.hidesExplorerArrows` | `false` | エクスプローラーのフォルダー横にある展開矢印を非表示にします。 |
-| `workbench.tree.enableStickyScroll` | `true` | ツリービューでのスティッキースクロール（スクロール時の親階層の固定表示）の有効・無効を切り替えます。`false` で無効化します。 |
+| `workbench.tree.enableStickyScroll` | `true` | ツリービューでのスティッキースクロール (スクロール時の親階層の固定表示) の有効・無効を切り替えます。`false` で無効化します。 |
 | `workbench.tree.renderIndentGuides` | `"onHover"` | ツリービュー内のインデントガイドの表示を制御します。`none` で非表示にします。 |
 | `workbench.tree.indent` | `8` | ツリービューの階層間のインデント幅をピクセル単位で設定します。 |
 | `explorer.compactFolders` | `true` | 単一の子フォルダーを持つフォルダーのコンパクト表示を制御します。`false` で各フォルダーを個別の行に展開します。 |
 | `explorer.confirmDragAndDrop` | `true` | エクスプローラー内でドラッグ＆ドロップ移動する際の確認ダイアログを制御します。`false` で確認ダイアログを非表示にします。 |
 | `explorer.confirmDelete` | `true` | エクスプローラー内でアイテムを削除する際の確認ダイアログを制御します。`false` で確認ダイアログを非表示にします。 |
 | `explorer.decorations.badges` | `true` | エクスプローラー内のアイテムに表示されるエラー数などのバッジ表示を制御します。`false` で非表示にします。 |
-| `git.decorations.enabled` | `true` | エクスプローラー内のファイルに対する Git ステータス（変更・追跡状態）の色装飾を制御します。`false` で非表示にします。 |
+| `git.decorations.enabled` | `true` | エクスプローラー内のファイルに対する Git ステータス (変更・追跡状態) の色装飾を制御します。`false` で非表示にします。 |
 
 ## 注意点
 

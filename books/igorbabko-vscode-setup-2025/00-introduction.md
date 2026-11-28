@@ -13,7 +13,7 @@ title: "はじめに"
 解説の根拠となる元動画および公式設定リポジトリは以下のとおりです。
 
 - 動画: [🎨 VS Code Setup | Beautiful minimal look](https://www.youtube.com/watch?v=VmFOsK7IhI4)
-- リポジトリ: [igorbabko/vscode-setup（2025 ブランチ）](https://github.com/igorbabko/vscode-setup/tree/2025)
+- リポジトリ: [igorbabko/vscode-setup (2025 ブランチ)](https://github.com/igorbabko/vscode-setup/tree/2025)
 
 https://www.youtube.com/watch?v=VmFOsK7IhI4
 
@@ -31,7 +31,7 @@ https://github.com/igorbabko/vscode-setup/tree/2025
 
 各章は以下の流れで構成されています。
 
-- **設定（settings.json）**: その章で追加する設定のスニペットである。
+- **設定 (settings.json)**: その章で追加する設定のスニペットである。
 - **解説**: 各設定の意図や反映される画面の様子を説明する。
 - **設定項目の一覧**: 変更する設定の既定値と役割を表形式でまとめる。
 - **注意点**: UI の非表示化に伴う操作方法や副作用を記載する。
