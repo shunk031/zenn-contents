@@ -77,6 +77,7 @@ export function sentenceParts(text) {
     let end = index + 1;
     if (text[end] === "[" && text[end + 1] === "^") end = text.indexOf("]", end) + 1;
     while (end < text.length && "」』）)]】\"'”’".includes(text[end])) end += 1;
+    if (text[end] === "[" && text[end + 1] === "^") end = text.indexOf("]", end) + 1;
     const part = text.slice(start, end).trim();
     if (part) parts.push(part);
     start = end;
@@ -135,8 +136,7 @@ export function parseProseBlocks(markdown) {
       continue;
     }
     if (htmlCommentActive || /^\s{0,3}<!--/.test(line)) {
-      if (!htmlCommentActive) flushParagraph(); htmlCommentActive = !line.includes("-->");
-      continue;
+      if (!htmlCommentActive) flushParagraph(); htmlCommentActive = !line.includes("-->"); continue;
     }
 
     if (blockquoteActive) {
