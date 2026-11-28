@@ -1,26 +1,18 @@
 import assert from "node:assert/strict";
-import { extractOutline } from "./article-outline.mjs";
+import { extractOutline, isLeadInParagraph, parseProseBlocks, sentenceParts } from "./article-outline.mjs";
 import test from "node:test";
 
 test("extracts prose openings and skips Markdown blocks", () => {
   const outline = extractOutline([
-    "---", "title: Front matter", "---", "# Main heading",
-    "First sentence. Second sentence.", "", "One sentence.",
-    "```md", "## Code heading", "Code sentence.", "```",
-    "- List sentence.", "Head A | Head B", "--- | ---", "row | value",
+    "---", "title: Front matter", "---", "# Main heading", "First sentence. Second sentence.", "", "One sentence.",
+    "```md", "## Code heading", "Code sentence.", "```", "- List sentence.", "Head A | Head B", "--- | ---", "row | value",
     "![figure][figure]", "[figure]: image.png", "Inline image ![image](image.png) remains.",
-    "https://example.com/card", "[^note]: 脚注の定義です。",
-    "> Quoted sentence.", "Lazy quoted continuation.",
+    "https://example.com/card", "[^note]: 脚注の定義です。", "> Quoted sentence.", "Lazy quoted continuation.",
     "", "Use e.g. this method. It works.", "## Next heading", "Last sentence.",
   ].join("\n"));
-
-  assert.deepEqual(outline, [
-    "# Main heading",
-    "  First sentence.",
-    "  [1文] One sentence.",
-    "  [1文] Inline image remains.",
-    "  Use e.g. this method.",
-    "## Next heading",
-    "  [1文] Last sentence.",
-  ]);
+  assert.deepEqual(outline, ["# Main heading", "  First sentence.", "  [1文] One sentence.", "  [1文] Inline image remains.", "  Use e.g. this method.", "## Next heading", "  [1文] Last sentence."]);
 });
+const leadIn = (text) => { const [block, next] = parseProseBlocks(text); return isLeadInParagraph(block, next); };
+test("attaches trailing footnotes to the preceding sentence", () => assert.deepEqual(sentenceParts("動画です。[^demo-kit]  "), ["動画です。[^demo-kit]"]));
+test("exempts two-sentence generic introductions before lists", () => assert.ok(leadIn("Context. The schedule is as follows:\n\n- item")));
+test("ignores textlint comments between introductions and lists", () => assert.ok(leadIn("Examples follow.\n\n<!-- textlint-disable -->\n- item")));

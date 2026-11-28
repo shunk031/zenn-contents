@@ -3,7 +3,7 @@
 import fs from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
-import { parseProseBlocks } from "./article-outline.mjs";
+import { isLeadInParagraph, parseProseBlocks } from "./article-outline.mjs";
 
 const require = createRequire(import.meta.url);
 const { parse: parseMarkdown } = require("@textlint/markdown-to-ast");
@@ -379,12 +379,11 @@ function reportShortParagraphs(file, text, lines) {
   if (!shouldCheckShortParagraphs(file, text)) return;
   const blocks = parseProseBlocks(text);
   const opening = openingPreambleParagraphs(blocks);
-  const leadInExclusions = new Set(["list", "table", "code", "indented-code", "mermaid", "image", "link-card"]);
   for (let index = 0; index < blocks.length; index += 1) {
     const block = blocks[index];
     if (block.type !== "paragraph" || block.sentences.length > 2 || opening.has(block)) continue;
     const next = blocks[index + 1];
-    if (block.sentences.length === 1 && next && leadInExclusions.has(next.type)) continue;
+    if (isLeadInParagraph(block, next)) continue;
     report(
       file,
       block.line,

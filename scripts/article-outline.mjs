@@ -70,11 +70,12 @@ export function sentenceParts(text) {
     if (
       character === "."
       && index + 1 < text.length
-      && !/[\s」』）)\]】"'”’]/.test(text[index + 1])
+      && !/^(?:\[\^[^\]]+\])?(?:[\s」』）)\]】"'”’]|$)/u.test(text.slice(index + 1))
     ) continue;
     if (character === "." && /\b(?:e\.g|i\.e|u\.s|u\.k|mr|mrs|ms|dr|prof|fig|no|vs)\.$/i.test(text.slice(start, index + 1))) continue;
 
     let end = index + 1;
+    if (text[end] === "[" && text[end + 1] === "^") end = text.indexOf("]", end) + 1;
     while (end < text.length && "」』）)]】\"'”’".includes(text[end])) end += 1;
     const part = text.slice(start, end).trim();
     if (part) parts.push(part);
@@ -184,7 +185,7 @@ export function parseProseBlocks(markdown) {
     const skippedType = skippedBlockType(line);
     if (skippedType) {
       flushParagraph();
-      blocks.push({ type: skippedType, line: sourceLine, text: line.trim() });
+      if (skippedType !== "html" || !/^<!--.*-->$/.test(line.trim())) blocks.push({ type: skippedType, line: sourceLine, text: line.trim() });
       if (skippedType === "blockquote") blockquoteActive = true;
       continue;
     }
@@ -198,6 +199,12 @@ export function parseProseBlocks(markdown) {
 
   flushParagraph();
   return blocks;
+}
+
+export function isLeadInParagraph(block, next) {
+  return block?.type === "paragraph" && block.sentences.length <= 2
+    && ["list", "table", "code", "indented-code", "mermaid", "image", "link-card"].includes(next?.type)
+    && (block.sentences.length === 1 || /(?:次の|次に|以下|下記|例として|例を|as follows|following|below|next)/iu.test(block.sentences.at(-1)));
 }
 
 export function extractOutline(markdown) {

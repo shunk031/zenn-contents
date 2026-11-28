@@ -203,10 +203,10 @@ test("short prose paragraphs are checked only in scoped articles and exclude lea
     "https://example.com/calendar",
     "This paragraph has two sentences. It fails the rule.",
     "",
-    "This lead-in has one sentence.",
+    "Examples follow.\n<!-- textlint-disable -->",
     "- first item",
     "",
-    "This lead-in has one sentence.",
+    "Context. The table is as follows.",
     "header | value",
     "--- | ---",
     "cell | row",
@@ -260,7 +260,7 @@ test("short prose paragraphs are checked only in scoped articles and exclude lea
 
   assert.equal(result.status, 1, result.stderr);
   assert.match(result.stderr, /scheduled\.md:8: avoid-short-prose-paragraph/);
-  assert.match(result.stderr, /scheduled\.md:40: avoid-short-prose-paragraph/);
+  assert.match(result.stderr, /scheduled\.md:41: avoid-short-prose-paragraph/);
   assert.match(result.stderr, /unpublished\.md:4: avoid-short-prose-paragraph/);
   assert.equal((result.stderr.match(/avoid-short-prose-paragraph/g) ?? []).length, 3, result.stderr);
 });
