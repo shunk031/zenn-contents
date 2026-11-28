@@ -1,7 +1,11 @@
 #!/usr/bin/env node
 
 import fs from "node:fs";
+import { createRequire } from "node:module";
 import path from "node:path";
+
+const require = createRequire(import.meta.url);
+const { parse: parseMarkdown } = require("@textlint/markdown-to-ast");
 
 const targets = process.argv.slice(2);
 const files = targets.length > 0 ? targets : fs.readdirSync("articles")
@@ -136,8 +140,18 @@ const checks = [
   },
   {
     name: "avoid-abstract-evaluation-ending",
-    pattern: /(追いやすくなります|整理しやすくなります|見えます|分かりやすくなります|扱いやすいです|使いやすいです)/,
+    pattern: /(追いやすくなります|整理しやすくなります|見えます|分かりやすくなります|扱いやすいです|使いやすいです|[^。\n]{1,80}は(?:簡潔|強固)です)/,
     message: "評価で閉じず、何が減る・何を分ける・何を判断できるのかを書いてください。",
+  },
+  {
+    name: "avoid-vague-cleanup-safety",
+    pattern: /安全な片付け/,
+    message: "安全性を形容するだけでなく、何をどう片付けるかを書いてください。",
+  },
+  {
+    name: "avoid-vague-safe-termination",
+    pattern: /安全に終了します/,
+    message: "安全性を評価するだけでなく、終了時の処理や結果を具体的に書いてください。",
   },
   {
     name: "avoid-anthropomorphic-distillation-visibility",
@@ -326,6 +340,402 @@ function report(file, lineNumber, name, message, line) {
   failed = true;
   console.error(`${file}:${lineNumber}: ${name}: ${message}`);
   console.error(`  ${line}`);
+}
+
+function collectMarkdownNodes(node, output = []) {
+  output.push(node);
+  for (const child of node.children ?? []) {
+    collectMarkdownNodes(child, output);
+  }
+  return output;
+}
+
+function commentsInNode(text, node) {
+  const [nodeStart, nodeEnd] = node.range ?? [];
+  if (!Number.isInteger(nodeStart) || !Number.isInteger(nodeEnd)) {
+    return [];
+  }
+
+  const raw = text.slice(nodeStart, nodeEnd);
+  const comments = [];
+  for (const match of raw.matchAll(/<!--[\s\S]*?-->/g)) {
+    const start = nodeStart + match.index;
+    const end = start + match[0].length;
+    comments.push({
+      start,
+      end,
+      value: match[0].slice(4, -3),
+      inFrontMatter: node.type === "Yaml",
+    });
+  }
+  return comments;
+}
+
+function createMarkdownContext(text) {
+  const ast = parseMarkdown(text);
+  const nodes = collectMarkdownNodes(ast);
+  const codeBlocks = nodes.filter((node) => node.type === "CodeBlock");
+  const htmlNodes = nodes.filter((node) => node.type === "Html" || node.type === "HtmlBlock");
+  const yamlNodes = nodes.filter((node) => node.type === "Yaml");
+  const comments = [
+    ...htmlNodes.flatMap((node) => commentsInNode(text, node)),
+    // Markdown front matter is parsed as YAML, so textlint comments in a title
+    // are recovered from that AST node to preserve the existing title behavior.
+    ...yamlNodes.flatMap((node) => commentsInNode(text, node)),
+  ].filter((comment) => !codeBlocks.some((node) => (
+    comment.start >= node.range[0] && comment.end <= node.range[1]
+  ))).sort((a, b) => a.start - b.start);
+  const lineStarts = [0];
+  for (let index = 0; index < text.length; index += 1) {
+    if (text[index] === "\n") {
+      lineStarts.push(index + 1);
+    }
+  }
+
+  return {
+    ast,
+    codeBlocks,
+    htmlNodes,
+    listItems: nodes.filter((node) => node.type === "ListItem"),
+    inlineCode: nodes.filter((node) => node.type === "Code"),
+    comments,
+    lineStarts,
+  };
+}
+
+function lineIndexAtOffset(lineStarts, offset) {
+  let lower = 0;
+  let upper = lineStarts.length;
+  while (lower < upper) {
+    const middle = Math.floor((lower + upper) / 2);
+    if (lineStarts[middle] <= offset) {
+      lower = middle + 1;
+    } else {
+      upper = middle;
+    }
+  }
+  return Math.max(0, lower - 1);
+}
+
+function mergedRanges(ranges) {
+  const sorted = ranges
+    .filter(([start, end]) => Number.isInteger(start) && Number.isInteger(end) && start < end)
+    .sort((a, b) => a[0] - b[0]);
+  const merged = [];
+
+  for (const [start, end] of sorted) {
+    const previous = merged.at(-1);
+    if (previous && start <= previous[1]) {
+      previous[1] = Math.max(previous[1], end);
+    } else {
+      merged.push([start, end]);
+    }
+  }
+
+  return merged;
+}
+
+function maskSourceRanges(text, ranges) {
+  const merged = mergedRanges(ranges);
+  let result = "";
+  let cursor = 0;
+
+  for (const [start, end] of merged) {
+    result += text.slice(cursor, start);
+    result += text.slice(start, end).replace(/[^\r\n]/g, " ");
+    cursor = end;
+  }
+
+  return result + text.slice(cursor);
+}
+
+function isCommentOnlyHtmlNode(text, node) {
+  const raw = text.slice(node.range[0], node.range[1]);
+  return raw.replace(/<!--[\s\S]*?-->/g, "").trim() === "";
+}
+
+function reportHtmlCommentsBetweenListItems(file, text, lines, context) {
+  const isListNode = (node) => node.type === "List" || node.type === "ListItem";
+
+  function reportBetweenListSiblings(children) {
+    for (let index = 0; index < children.length; index += 1) {
+      const previous = children[index];
+      if (!isListNode(previous)) {
+        continue;
+      }
+
+      const comments = [];
+      let nextIndex = index + 1;
+      while (
+        nextIndex < children.length
+        && (children[nextIndex].type === "Html" || children[nextIndex].type === "HtmlBlock")
+        && isCommentOnlyHtmlNode(text, children[nextIndex])
+      ) {
+        comments.push(children[nextIndex]);
+        nextIndex += 1;
+      }
+
+      const next = children[nextIndex];
+      if (comments.length > 0 && next?.type === previous.type) {
+        const commentLinesAreAdjacent = comments.every((comment, commentIndex) => {
+          const following = comments[commentIndex + 1] ?? next;
+          const gap = text.slice(comment.range[1], following.range[0]);
+          return /^[ \t]*\r?\n[ \t]*$/u.test(gap)
+            && comment.loc.start.line === comment.loc.end.line;
+        });
+        const lineIndex = comments[0].loc.start.line - 1;
+        const lineStart = context.lineStarts[lineIndex];
+        const standalone = text.slice(lineStart, comments[0].range[0]).trim() === "";
+        if (commentLinesAreAdjacent && standalone) {
+          report(
+            file,
+            lineIndex + 1,
+            "avoid-html-comment-between-list-items",
+            "箇条書きの項目の間に HTML コメントがあります。コメントは箇条書き全体の前後に置いてください。",
+            lines[lineIndex],
+          );
+        }
+      }
+
+      if (previous.children) {
+        reportBetweenListSiblings(previous.children);
+      }
+    }
+  }
+
+  reportBetweenListSiblings(context.ast.children ?? []);
+}
+
+function listItemContainsOnlyComment(text, listItem, comment) {
+  function isOnlyComment(node) {
+    if (node.type === "Html" || node.type === "HtmlBlock") {
+      return isCommentOnlyHtmlNode(text, node)
+        && comment.start >= node.range[0]
+        && comment.end <= node.range[1];
+    }
+    return node.children?.length > 0 && node.children.every(isOnlyComment);
+  }
+
+  return listItem.children?.length === 1 && isOnlyComment(listItem.children[0]);
+}
+
+function reportHeadingImmediatelyFollowedBySubheading(file, text, lines, context) {
+  function reportAdjacentHeadings(children) {
+    for (let index = 0; index < children.length; index += 1) {
+      const heading = children[index];
+      if (heading.type === "Header") {
+        let nextIndex = index + 1;
+        while (
+          nextIndex < children.length
+          && (children[nextIndex].type === "Html" || children[nextIndex].type === "HtmlBlock")
+          && isCommentOnlyHtmlNode(text, children[nextIndex])
+        ) {
+          nextIndex += 1;
+        }
+
+        const nextHeading = children[nextIndex];
+        if (nextHeading?.type === "Header" && nextHeading.depth > heading.depth) {
+          const lineIndex = heading.loc.start.line - 1;
+          report(
+            file,
+            lineIndex + 1,
+            "add-lead-before-subheading",
+            "見出しの直後に子見出しを続けず、節の内容を示す短いリード文を置いてください。",
+            lines[lineIndex],
+          );
+        }
+      }
+
+      if (children[index].children) {
+        reportAdjacentHeadings(children[index].children);
+      }
+    }
+  }
+
+  // The AST keeps list and list-item child structure while this walk checks
+  // heading siblings at each Markdown block level.
+  reportAdjacentHeadings(context.ast.children ?? []);
+}
+
+function reportStandaloneTextlintComments(file, text, lines, context) {
+  const directive = /^\s*textlint-(?:disable|enable)(?=\s|$)[\s\S]*$/;
+  const codeRanges = context.codeBlocks.map((node) => node.range);
+
+  for (const comment of context.comments) {
+    if (comment.inFrontMatter || !directive.test(comment.value)) {
+      continue;
+    }
+
+    const lineIndex = lineIndexAtOffset(context.lineStarts, comment.start);
+    if (lineIndexAtOffset(context.lineStarts, comment.end) !== lineIndex) {
+      continue;
+    }
+    const lineStart = text.lastIndexOf("\n", comment.start - 1) + 1;
+    let lineEnd = text.indexOf("\n", comment.end);
+    if (lineEnd < 0) {
+      lineEnd = text.length;
+    }
+    const line = text.slice(lineStart, lineEnd).replace(/\r$/, "");
+    const startColumn = comment.start - lineStart;
+    const endColumn = comment.end - lineStart;
+    const prefix = line.slice(0, startColumn);
+    const suffix = line.slice(endColumn);
+    const standalone = (
+      /^(?:[ \t]*>[ \t]?)*[ \t]*$/.test(prefix)
+      && /^[ \t]*$/.test(suffix)
+    ) || context.listItems.some((listItem) => (
+      listItemContainsOnlyComment(text, listItem, comment)
+    ));
+    const inCode = codeRanges.some(([start, end]) => comment.start >= start && comment.end <= end);
+
+    if (!standalone || inCode) {
+      continue;
+    }
+
+    report(
+      file,
+      lineIndex + 1,
+      "avoid-standalone-textlint-comment",
+      "textlint の disable/enable コメントは独立行にせず、対象段落のインラインに置いてください。",
+      lines[lineIndex],
+    );
+  }
+}
+
+function stripUrls(text) {
+  return text.replace(/(?:https?:\/\/|www\.)\S+/giu, (match) => " ".repeat(match.length));
+}
+
+function stripMarkdownFormatting(text) {
+  return text
+    .replace(/(?<!\\)(\*\*|__|~~)(.+?)\1/gu, "$2")
+    .replace(/(?<!\\)([*_])([^*_]+?)\1/gu, "$2");
+}
+
+function textlintSpacingDisabledRanges(text, context) {
+  const spacingRule = "ja-spacing/ja-space-between-half-and-full-width";
+  const comments = context.comments;
+  let allRulesDisableCount = 0;
+  let spacingRuleDisableCount = 0;
+  const ranges = [];
+  let cursor = 0;
+
+  for (const comment of comments) {
+    if (allRulesDisableCount > 0 || spacingRuleDisableCount > 0) {
+      ranges.push([cursor, comment.start]);
+    }
+
+    const directive = /^\s*textlint-(disable|enable)(?=$|\s)([\s\S]*?)\s*$/.exec(comment.value);
+    if (directive) {
+      const descriptionIndex = directive[2].indexOf("--");
+      const ruleNames = (descriptionIndex < 0 ? directive[2] : directive[2].slice(0, descriptionIndex))
+        .split(/[\s,]+/)
+        .filter(Boolean);
+      if (ruleNames.length === 0) {
+        if (directive[1] === "disable") {
+          allRulesDisableCount += 1;
+        } else {
+          allRulesDisableCount = 0;
+          spacingRuleDisableCount = 0;
+        }
+      } else if (ruleNames.includes(spacingRule)) {
+        spacingRuleDisableCount = directive[1] === "disable"
+          ? spacingRuleDisableCount + 1
+          : Math.max(0, spacingRuleDisableCount - 1);
+      }
+    }
+    cursor = comment.end;
+  }
+
+  if (allRulesDisableCount > 0 || spacingRuleDisableCount > 0) {
+    ranges.push([cursor, text.length]);
+  }
+
+  return mergedRanges(ranges);
+}
+
+function reportHalfFullWidthSpaceOutsideTextlint(file, text, lines, context) {
+  const japaneseCharacter = "\\p{Script=Hiragana}\\p{Script=Katakana}\\p{Script=Han}";
+  const halfFullWidthBoundary = new RegExp(`(?:[A-Za-z0-9][${japaneseCharacter}]|[${japaneseCharacter}][A-Za-z0-9])`, "u");
+  const disabledRanges = textlintSpacingDisabledRanges(text, context);
+  const auditLines = maskSourceRanges(text, [
+    ...context.codeBlocks.map((node) => node.range),
+    ...context.comments.map(({ start, end }) => [start, end]),
+    ...context.inlineCode.map((node) => node.range),
+    ...disabledRanges,
+  ]).split(/\r?\n/);
+  const reportedLines = new Set();
+
+  function reportIfNeeded(lineIndex, text) {
+    if (reportedLines.has(lineIndex) || !halfFullWidthBoundary.test(stripUrls(text))) {
+      return;
+    }
+
+    reportedLines.add(lineIndex);
+    report(
+      file,
+      lineIndex + 1,
+      "half-full-width-space-outside-textlint",
+      "textlint が見ないタイトル、見出し、リンク文字列でも、半角英数字と全角文字の間に半角スペースを入れてください。",
+      lines[lineIndex],
+    );
+  }
+
+  if (lines[0] === "---") {
+    const closingIndex = lines.findIndex((line, index) => index > 0 && line === "---");
+    if (closingIndex >= 0) {
+      const titleIndex = lines.findIndex((line, index) => index > 0 && index < closingIndex && /^title:\s*/.test(line));
+      if (titleIndex >= 0) {
+        const titleValue = /^title:\s*(.*)$/.exec(auditLines[titleIndex])?.[1] ?? "";
+        reportIfNeeded(titleIndex, titleValue);
+      }
+    }
+  }
+
+  const inlineLinkPattern = /(?<!!)(?<!\\)\[([^\]]+)\]\([^)]*\)/g;
+  let firstBodyLine = 0;
+
+  if (lines[0] === "---") {
+    const closingIndex = lines.findIndex((line, index) => index > 0 && line === "---");
+    if (closingIndex >= 0) {
+      firstBodyLine = closingIndex + 1;
+    }
+  }
+
+  for (let index = firstBodyLine; index < auditLines.length; index += 1) {
+    const heading = /^ {0,3}#{1,6}(?:\s+|$)(.*)$/.exec(auditLines[index]);
+    if (heading) {
+      reportIfNeeded(index, stripMarkdownFormatting(heading[1]));
+    }
+
+    for (const match of auditLines[index].matchAll(inlineLinkPattern)) {
+      reportIfNeeded(index, stripMarkdownFormatting(match[1]));
+    }
+  }
+}
+
+function reportFootnoteReferencesInMermaid(file, lines, context) {
+  for (const codeBlock of context.codeBlocks) {
+    if (codeBlock.lang?.toLowerCase() !== "mermaid") {
+      continue;
+    }
+
+    const contentLines = codeBlock.value.split(/\r?\n/);
+    for (let contentIndex = 0; contentIndex < contentLines.length; contentIndex += 1) {
+      if (!/\[\^[^\]]+\](?!:)/.test(contentLines[contentIndex])) {
+        continue;
+      }
+
+      const lineNumber = codeBlock.loc.start.line + contentIndex + 1;
+      report(
+        file,
+        lineNumber,
+        "avoid-footnote-reference-in-mermaid",
+        "Mermaid ブロック内の脚注参照は本文上の引用として読めないため、図の前後の本文へ移してください。",
+        lines[lineNumber - 1],
+      );
+    }
+  }
 }
 
 function reportLooseTopicShiftAfterExternalMaterial(file, lines) {
@@ -531,13 +941,19 @@ function reportPeerMethodHeadingMismatch(file, lines) {
 for (const file of files) {
   const text = fs.readFileSync(file, "utf8");
   const lines = text.split(/\r?\n/);
+  const markdown = createMarkdownContext(text);
 
+  reportHeadingImmediatelyFollowedBySubheading(file, text, lines, markdown);
+  reportStandaloneTextlintComments(file, text, lines, markdown);
   reportLooseTopicShiftAfterExternalMaterial(file, lines);
   reportPrematureWinnerLoserTerms(file, lines);
   reportRepeatedScopeDeclarations(file, lines);
   reportFloatingQuestionParagraph(file, lines);
   reportMarkdownSensitiveMathLines(file, lines);
   reportMarkdownSensitiveInlineMath(file, text);
+  reportHalfFullWidthSpaceOutsideTextlint(file, text, lines, markdown);
+  reportHtmlCommentsBetweenListItems(file, text, lines, markdown);
+  reportFootnoteReferencesInMermaid(file, lines, markdown);
   reportPeerMethodHeadingMismatch(file, lines);
 
   for (const check of checks) {
