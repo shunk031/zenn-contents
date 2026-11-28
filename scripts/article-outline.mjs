@@ -112,7 +112,7 @@ export function parseProseBlocks(markdown) {
   let fenceMarker = null;
   let listActive = false;
   let tableActive = false;
-  let blockquoteActive = false;
+  let blockquoteActive = false, htmlCommentActive = false;
 
   function flushParagraph() {
     if (paragraph.length === 0) return;
@@ -132,6 +132,10 @@ export function parseProseBlocks(markdown) {
     const nextLine = bodyLines[lineIndex + 1] ?? "";
     if (fenceMarker) {
       if (isFenceEnd(line, fenceMarker)) fenceMarker = null;
+      continue;
+    }
+    if (htmlCommentActive || /^\s{0,3}<!--/.test(line)) {
+      if (!htmlCommentActive) flushParagraph(); htmlCommentActive = !line.includes("-->");
       continue;
     }
 
@@ -185,7 +189,7 @@ export function parseProseBlocks(markdown) {
     const skippedType = skippedBlockType(line);
     if (skippedType) {
       flushParagraph();
-      if (skippedType !== "html" || !/^<!--.*-->$/.test(line.trim())) blocks.push({ type: skippedType, line: sourceLine, text: line.trim() });
+      blocks.push({ type: skippedType, line: sourceLine, text: line.trim() });
       if (skippedType === "blockquote") blockquoteActive = true;
       continue;
     }
@@ -204,7 +208,7 @@ export function parseProseBlocks(markdown) {
 export function isLeadInParagraph(block, next) {
   return block?.type === "paragraph" && block.sentences.length <= 2
     && ["list", "table", "code", "indented-code", "mermaid", "image", "link-card"].includes(next?.type)
-    && (block.sentences.length === 1 || /(?:次の|次に|以下|下記|例として|例を|as follows|following|below|next)/iu.test(block.sentences.at(-1)));
+    && (block.sentences.length === 1 || /(?:次の|次に|以下|下記|例として|例を|as follows|following|below|next|here(?:'s| is| are)|these are|this is)/iu.test(block.sentences.at(-1)));
 }
 
 export function extractOutline(markdown) {
