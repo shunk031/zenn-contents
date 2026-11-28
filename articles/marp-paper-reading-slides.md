@@ -139,9 +139,14 @@ lang: ja
 paginate: true
 ---
 
+## タイトル **|** _説明_
+
 > ![Figure 1: 入力から出力への対応](assets/placeholder.svg)
 >
 > Figure from [[Kitada+ arXiv’18](https://arxiv.org/abs/1809.02568)]: 提案する分類システム
+
+- ぞうの卵はおいしいぞう。
+- ぞうの卵はおいしいぞう。
 ```
 
 ![](/images/marp-paper-reading-slides/figure-source.png)
