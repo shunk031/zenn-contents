@@ -201,7 +201,7 @@ section.debug-layout > blockquote img { width: 1284px; max-width: none; }
 
 ### 実際の論文紹介スライド
 
-実践的な作例として、コンピュータビジョンの国際会議である ECCV 2026 に採択された論文の解説スライドを管理しています。対象論文は「Beyond Atomic Layouts: Compositional Design Understanding with Vision-Language Models」で、[論文紹介スライド](https://github.com/shunk031/slides/blob/aed6a32210d645a9b13f0f3b46eff96df0200dac/slides/2026-10-19-beyond-atomic-layouts/slides.md) として格納されています。表紙のメタデータ配置から背景や課題、定性比較まで専用レイアウトを活用し、マルチモーダル研究の論点を整理したスライドです。
+実践的な作例として、コンピュータビジョンの国際会議である ECCV 2026 に採択された論文の解説スライドを管理しています。対象論文は「Beyond Atomic Layouts: Compositional Design Understanding with Vision-Language Models」[^beyond-atomic-layouts] で、[論文紹介スライド](https://github.com/shunk031/slides/blob/aed6a32210d645a9b13f0f3b46eff96df0200dac/slides/2026-10-19-beyond-atomic-layouts/slides.md) として格納されています。表紙のメタデータ配置から背景や課題、定性比較まで専用レイアウトを活用し、マルチモーダル研究の論点を整理したスライドです。
 
 ## コーディングエージェントとの協調運用
 
@@ -214,5 +214,7 @@ section.debug-layout > blockquote img { width: 1284px; max-width: none; }
 ## まとめ
 
 Marp を活用した論文紹介スライドの作成構成と、見やすく仕上げるための工夫を紹介しました。Markdown による原稿管理、専用 CSS テーマ、Headless Chrome による自動検査を組み合わせることで、はみ出しや重なり、不自然な空白を自動で検出しながらスライドを作成できます。コーディングエージェントに執筆を任せる場合でも、明確なルール定義と機械による自動検査を整えることで、手作業での調整や手戻りを減らしやすくなりました。これから論文紹介スライドや技術発表資料を作成する読者にとって、本記事の環境が参考になれば幸いです。 <!-- textlint-disable -->
+
+[^beyond-atomic-layouts]: Huang+ ECCV’26. Beyond Atomic Layouts: Compositional Design Understanding with Vision-Language Models. https://arxiv.org/abs/2608.26716
 
 <!-- 感想: Marp とレイアウト自動検査によるスライド作成環境を運用してみた総括について、実際に使ってどうだったか一言 -->
