@@ -203,6 +203,20 @@ section.debug-layout > blockquote img { width: 1284px; max-width: none; }
 
 実践的な作例として、コンピュータビジョンの国際会議である ECCV 2026 に採択された論文の解説スライドを管理しています。対象論文は「Beyond Atomic Layouts: Compositional Design Understanding with Vision-Language Models」[^beyond-atomic-layouts] で、[論文紹介スライド](https://github.com/shunk031/slides/blob/aed6a32210d645a9b13f0f3b46eff96df0200dac/slides/2026-10-19-beyond-atomic-layouts/slides.md) として格納されています。表紙のメタデータ配置から背景や課題、定性比較まで専用レイアウトを活用し、マルチモーダル研究の論点を整理したスライドです。
 
+このスライドデッキから、表紙、背景、手法、結果の 4 ページを抜粋します。
+
+![](/images/marp-paper-reading-slides/real-01-title.png)
+*表紙スライド: 論文タイトル、著者、リンク、発表者*
+
+![](/images/marp-paper-reading-slides/real-02-background.png)
+*背景スライド: Atomic Layout と Compositional Layout の対比と 4 つの例*
+
+![](/images/marp-paper-reading-slides/real-03-mason-overview.png)
+*MASON 1/3 スライド: 手法の全体像と 2 つの学習時の追加要素*
+
+![](/images/marp-paper-reading-slides/real-04-results.png)
+*結果 1/2 スライド: weighted accuracy で MASON 91.66、DF 88.80 を示す比較表*
+
 ## コーディングエージェントとの協調運用
 
 本リポジトリでは、スライドの原稿作成をコーディングエージェントに主に任せ、人間はレビューと細部の調整を受け持つ運用を想定しています。本記事で紹介した Beyond Atomic Layouts の 21 ページのスライドも、[shunk031/slides#1](https://github.com/shunk031/slides/pull/1) で Claude Code と Codex を使って作成しました。Claude Code や Codex がスライドを編集する際の規範として、ルートディレクトリに `AGENTS.md` を配置しています。
