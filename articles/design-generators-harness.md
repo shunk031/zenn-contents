@@ -1,5 +1,5 @@
 ---
-title: "世界のレイアウト生成デザイン生成のモデルを全て実装するためのハーネス"
+title: "世界のレイアウト生成・デザイン生成のモデルを全て実装するためのハーネス"
 emoji: "📐"
 type: "tech"
 topics: ["ai", "agents", "python", "machinelearning", "adventcalendar"]
