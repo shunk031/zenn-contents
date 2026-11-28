@@ -48,7 +48,7 @@ flowchart TD
     end
 
     subgraph WorkspaceStructure["パッケージ構造と共有ライブラリ"]
-        UV["uv ワークスペース<br>（パッケージごとの依存分離）"]
+        UV["uv ワークスペース<br>（共通ロックファイルと vendor extra）"]
         SharedLib["共有ライブラリ<br>（レイアウト・ポスター・訓練の共通処理）"]
         VendorSub["vendor サブモジュール<br>（元実装の参照保護）"]
     end
@@ -87,7 +87,7 @@ flowchart TD
 
 ## 3. モデルごとのパッケージと共有ライブラリ
 
-多数の論文実装を 1 つのリポジトリに統合すると、依存ライブラリのバージョン衝突が問題になります。パッケージ管理には [uv](https://docs.astral.sh/uv/) のワークスペースを使い、各モデルを `models/<slug>/` 配下の独立したメンバーとして管理しています。[^dg_checklist] 各パッケージに個別の `pyproject.toml` を持たせ、元実装の実行にだけ必要な依存はオプションの `vendor` グループに分離して衝突を抑えています。
+多数の論文実装を 1 つのリポジトリに統合すると、依存ライブラリのバージョン衝突が問題になります。パッケージ管理には [uv](https://docs.astral.sh/uv/) のワークスペースを使い、各モデルを `models/<slug>/` 配下のメンバーとして管理しています。[^dg_checklist] ワークスペース全体で 1 つのロックファイルを共有しつつ、各メンバーに個別の `pyproject.toml` を持たせ、元実装の実行にだけ必要な依存はオプションの `vendor` extra に切り出しています。同時にインストールできない extra の組み合わせは uv の `conflicts` として宣言し、競合する依存を別々に解決しています。[^dg_uv_workspace]
 
 バウンディングボックス計算やポスター配置、訓練用の共通処理は、共有ライブラリ (`lib/laygen`、`lib/posgen`、`lib/traingen`) に集約しています。[^dg_readme] タスクごとの共通処理をパッケージ外へ切り出すことで、モデルごとの重複実装を減らし、公開インターフェースをそろえやすくしています。共有ライブラリへの変更は複数モデルに影響するため、後述の CI で PR 本文に変更理由が書かれているかを自動検査しています。
 
@@ -180,3 +180,4 @@ AI エージェントが実装から検証までを自律的に進める開発�
 [^dg_pr_metadata_check]: design-generators PR metadata check: [ci.yml](https://github.com/creative-graphic-design/design-generators/blob/cf04fffc83eb7f3720b3b33dbe417f9117d8288a/.github/workflows/ci.yml#L43-L48), [check_pr_issue_reference.py](https://github.com/creative-graphic-design/design-generators/blob/cf04fffc83eb7f3720b3b33dbe417f9117d8288a/scripts/check_pr_issue_reference.py#L319-L355)
 [^dg_training_proto]: [design-generators training-reproduction.md](https://github.com/creative-graphic-design/design-generators/blob/cf04fffc83eb7f3720b3b33dbe417f9117d8288a/docs/training-reproduction.md)
 [^dg_pr_template]: [design-generators PULL_REQUEST_TEMPLATE.md](https://github.com/creative-graphic-design/design-generators/blob/cf04fffc83eb7f3720b3b33dbe417f9117d8288a/.github/PULL_REQUEST_TEMPLATE.md)
+[^dg_uv_workspace]: [uv Workspaces](https://docs.astral.sh/uv/concepts/projects/workspaces/), [uv Conflicts](https://docs.astral.sh/uv/concepts/resolution/#conflicts), [design-generators pyproject.toml](https://github.com/creative-graphic-design/design-generators/blob/eb1244b7/pyproject.toml)
