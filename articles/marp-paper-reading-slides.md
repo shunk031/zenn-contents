@@ -109,9 +109,11 @@ lang: ja
 paginate: true
 ---
 
-## 主題 **|** _説明_
+## タイトル **|** _説明_
 
-- 内容の例
+- ぞうの卵はおいしいぞう。
+- ぞうの卵はおいしいぞう。
+- ぞうの卵はおいしいぞう。
 ```
 
 ![](/images/marp-paper-reading-slides/heading-notation.png)
