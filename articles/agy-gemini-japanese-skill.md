@@ -111,7 +111,7 @@ flowchart TD
 
 ```bash
 herdr tab create --workspace <workspace-id> --label "✍️ agy" --no-focus
-herdr agent start <writer-name> --kind agy --pane <root-pane-id> -- --settings '{"permissions":{"deny":["command(*)"]}}' --model gemini-3.8-flash-high
+herdr agent start <writer-name> --kind agy --pane <root-pane-id> -- --settings '{"permissions":{"deny":["command(*)"]}}' --model gemini-4-neon-low
 ```
 
 `--no-focus` は今の画面を切り替えずにタブを作り、 `--kind agy` は起動するエージェントの種類、 `--settings` はシェルコマンドを拒否する設定、 `--model` は使う Gemini のモデルを選んでいます。ワーカーにはあくまで日本語の執筆やレビューのみを担当させるため、シェルコマンドの実行権限は与えていません。具体的には、セッションごとに `permissions.deny` で `command(*)` を拒否する設定にしています。ただし、シェルを拒否してもファイルの読み書きツールは利用できます。そのため、設定だけでコード編集や設定変更がすべて防げるわけではありません。スキルでは日本語成果物の執筆またはレビューのみを行わせ、プログラムコード自体を書かせないよう指示したうえで、親エージェントが出力先ファイルパスを限定しています。
