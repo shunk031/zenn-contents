@@ -13,7 +13,7 @@ https://adventar.org/calendars/13106
 
 画像やデザイン生成の研究開発では、モデルの学習や性能評価に多様なデータセットが必要です。しかし、公開されているデータは論文ごとに配布形式、アノテーション構造、読み込み方法が異なります。新しいモデルを検証して既存モデルと比較するたび、データセットの前処理や読み込みコードを個別に書く負担が生じます。
 
-12/7 の Advent Calendar 記事「世界のレイアウト生成デザイン生成のモデルを全て実装するためのハーネス」の続編で、前回は移植用モノレポ [`design-generators`](https://github.com/creative-graphic-design/design-generators) とモデル側のハーネスを紹介しました。
+本記事は、12/7 の Advent Calendar 記事「世界のレイアウト生成デザイン生成のモデルを全て実装するためのハーネス」の続編です。前回の記事では、移植用モノレポ [`design-generators`](https://github.com/creative-graphic-design/design-generators) とモデル側のハーネスを紹介しました。今回はその続きとして、データセット側のハーネスを取り上げます。
 
 https://zenn.dev/shunk031/articles/design-generators-harness
 
