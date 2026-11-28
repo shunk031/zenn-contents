@@ -102,7 +102,9 @@ Hub への公開では、公開手順書の分離規約に従い、データ本�
 
 # design-generators とのつながり
 
-データセットの整備を進めても、モデル開発側のリポジトリから実際に読み込めなければ実験の再現にはつながりません。12/7 の記事で紹介した [`design-generators`](https://github.com/creative-graphic-design/design-generators) では、レイアウト生成モデルの `layout-dm` と `layout-diffusion` を扱っています。両モデルは、`creative-graphic-design/huggingface-datasets` から公開した [Rico](https://huggingface.co/datasets/creative-graphic-design/Rico) と PubLayNet を Hub から直接読み込みます。[^dg_model_loaders]
+データセットの整備を進めても、モデル開発側のリポジトリから実際に読み込めなければ実験の再現にはつながりません。12/7 の記事で紹介した [`design-generators`](https://github.com/creative-graphic-design/design-generators) では、レイアウト生成モデルの `layout-dm` と `layout-diffusion` を扱っています。両モデルは、`creative-graphic-design/huggingface-datasets` から公開した Rico と PubLayNet を Hub から直接読み込みます。[^dg_model_loaders]
+
+https://huggingface.co/datasets/creative-graphic-design/Rico
 
 Hub から取得したデータは、各モデルのデータローダー内でバウンディングボックスの離散化や前処理を経て学習テンソルに変換します。[^dg_tensor_preps] データセット側が共通のインターフェースと Parquet 形式で公開されているため、モデル側のリポジトリに固有のダウンロード処理や読み込みコードを抱える必要がありません。データ供給とモデル学習の境界を分けることで、複数のモデルで同じデータセットを再現性高く検証できます。
 
