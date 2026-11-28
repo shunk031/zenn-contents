@@ -14,5 +14,5 @@ test("extracts prose openings and skips Markdown blocks", () => {
 });
 const leadIn = (text) => { const [block, next] = parseProseBlocks(text); return isLeadInParagraph(block, next); };
 test("attaches trailing footnotes to the preceding sentence", () => assert.deepEqual([sentenceParts("動画です。[^demo-kit]  "), sentenceParts("「引用です。」[^source]")], [["動画です。[^demo-kit]"], ["「引用です。」[^source]"]]));
-test("exempts two-sentence generic introductions before lists", () => assert.ok(leadIn("Context. Here are the steps:\n\n- item")));
+test("recognizes generic introductions but not substring matches", () => { assert.ok(leadIn("Context. Here are the steps:\n\n- item")); assert.equal(leadIn("Context. There are three caveats.\n\n- unrelated item"), false); });
 test("ignores multiline textlint comments between introductions and lists", () => assert.ok(leadIn("Examples follow.\n\n<!-- textlint-disable\ncomment\n-->\n- item")));

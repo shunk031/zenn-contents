@@ -208,7 +208,7 @@ export function parseProseBlocks(markdown) {
 export function isLeadInParagraph(block, next) {
   return block?.type === "paragraph" && block.sentences.length <= 2
     && ["list", "table", "code", "indented-code", "mermaid", "image", "link-card"].includes(next?.type)
-    && (block.sentences.length === 1 || /(?:次の|次に|以下|下記|例として|例を|as follows|following|below|next|here(?:'s| is| are)|these are|this is)/iu.test(block.sentences.at(-1)));
+    && (block.sentences.length === 1 || /(?:次の|次に|以下|下記|例として|例を|as follows|following|below|next|\bhere(?:'s| is| are)\b|these are|this is)/iu.test(block.sentences.at(-1)));
 }
 
 export function extractOutline(markdown) {
