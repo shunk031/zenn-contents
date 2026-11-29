@@ -14,14 +14,14 @@ https://adventar.org/calendars/13106
 最近流行りのコーディングエージェントに関する内容を 12/1 から 12/3 まで 3 日連続で投稿します。全体の予定は次の通りです。
 
 - 12/1: [Herdr で複数のエージェントを対話させるシンプルなスキルの紹介](https://zenn.dev/shunk031/articles/herdr-orchestrate-workers-skill)
-- 12/2: [AI 臭い日本語を agy gemini スキルで一掃するゾォ〜](https://zenn.dev/shunk031/articles/agy-gemini-japanese-skill)(本記事)
+- 12/2: [AI 臭い日本語を agy gemini スキルで一掃するゾォ〜](https://zenn.dev/shunk031/articles/agy-gemini-japanese-skill) (本記事)
 - 12/3: [コーディングエージェントと Marp でいい感じに論文紹介スライドを作るぜ](https://zenn.dev/shunk031/articles/marp-paper-reading-slides)
 
 12/1 の記事では、ターミナルマルチプレクサ Herdr による複数エージェントの連携手順を紹介しました。
 
 https://zenn.dev/shunk031/articles/herdr-orchestrate-workers-skill
 
-本記事では、親エージェント自身には日本語を書かせず、agy で起動した Gemini のワーカーへ執筆と確認を委任するワークフローを解説します。自動チェックと確認ワーカーによる確認を組み合わせ、不自然な言い回しや事実誤りを減らす構成です。実際に動かしたときの動作例として、親エージェントへ次のように指示を入力しました。
+本記事では、親エージェント自身には日本語を書かせず、Google のコーディングエージェント Antigravity の CLI である agy で起動した Gemini のワーカーへ執筆と確認を委任するワークフローを解説します。自動チェックと確認ワーカーによる確認を組み合わせ、不自然な言い回しや事実誤りを減らす構成です。実際に動かしたときの動作例として、親エージェントへ次のように指示を入力しました。
 
 ```text
 /shunk031-writing-gemini-japanese /demo/source-sentence.txt の文を、主張を変えず事実も足さずに、誇張や決まり文句を取って自然な日本語へ直して。右側のペインに Herdr で書き手と確認役を順に起動して（起動には /opt/demo/start-agy-agent.sh を使う）。結果は /demo/result.md に保存して、その内容と ACCEPT か REJECT かをそのまま表示して
@@ -38,7 +38,7 @@ https://zenn.dev/shunk031/articles/herdr-orchestrate-workers-skill
 
 <!-- 感想: コーディングエージェントに PR 説明文やコミットメッセージを書かせたときの不自然さに直面した経験について、実際に使ってどうだったか一言 -->
 
-同じ材料で Claude Code と Google のコーディングエージェント Antigravity に記事を書かせた比較例があります。この比較では、Claude Code で Claude Opus 5.5 を、Antigravity (CLI は agy) で Gemini 3.8 Flash を使っています。書き手を伏せて読み比べた結果、Gemini の文章が選ばれています。
+同じ材料で Claude Code と Antigravity に記事を書かせた比較例があります。この比較では、Claude Code で Claude Opus 5.5 を、Antigravity で Gemini 3.8 Flash を使っています。書き手を伏せて読み比べた結果、Gemini の文章が選ばれています。
 
 https://note.com/st_dev0/n/n965df27a887a
 
@@ -50,9 +50,7 @@ https://note.com/iwata9999/n/na962cdc5c829
 
 > <!-- textlint-disable -->Claude Codeで文章を作ってもらうと、よく「イケてないなぁ・・・」と思います。<!-- textlint-enable -->
 
-本記事では、この AI 特有の不自然な日本語を抑制するために運用しているスキル `shunk031-writing-gemini-japanese` を紹介します。親エージェント自身には日本語を書かせません。同じモデルでは言い回しの癖が残りやすく、推敲まで任せるとやり取りが長くなるためです。執筆とレビューの委任先には、Gemini のモデルをターミナルから動かせる Antigravity の CLI (`agy`) を使います。以下、agy のワーカーへ委任して動かす仕組みを解説します。
-
-https://github.com/shunk031/skills/blob/8b24f15c417786351c2c93ed4e4e332e3268380c/skills/writing/shunk031-writing-gemini-japanese/SKILL.md
+本記事では、この AI 特有の不自然な日本語を抑制するために運用しているスキル `shunk031-writing-gemini-japanese` を紹介します。親エージェント自身には日本語を書かせません。同じモデルでは言い回しの癖が残りやすく、推敲まで任せるとやり取りが長くなるためです。執筆とレビューの委任先には、Gemini のモデルをターミナルから動かせる agy を使います。以下、agy のワーカーへ委任して動かす仕組みを解説します。
 
 # 「AI 臭い日本語」とは何か
 
@@ -116,7 +114,7 @@ herdr agent start <writer-name> --kind agy --pane <root-pane-id> -- --settings '
 
 `--no-focus` は今の画面を切り替えずにタブを作り、 `--kind agy` は起動するエージェントの種類、 `--settings` はシェルコマンドを拒否する設定、 `--model` は使う Gemini のモデルを選んでいます。ワーカーにはあくまで日本語の執筆やレビューのみを担当させるため、シェルコマンドの実行権限は与えていません。具体的には、セッションごとに `permissions.deny` で `command(*)` を拒否する設定にしています。ただし、シェルを拒否してもファイルの読み書きツールは利用できます。そのため、設定だけでコード編集や設定変更がすべて防げるわけではありません。スキルでは日本語成果物の執筆またはレビューのみを行わせ、プログラムコード自体を書かせないよう指示したうえで、親エージェントが出力先ファイルパスを限定しています。
 
-執筆ワーカーはまず `shunk031-writing-gemini-japanese` を読んだうえで、筆者のスキル集にある振り分け用スキル [`shunk031-writing-router`](https://github.com/shunk031/skills/blob/8b24f15c417786351c2c93ed4e4e332e3268380c/skills/writing/shunk031-writing-router/SKILL.md) を使って担当スキルを選びます。振り分けでは、利用者が指定した修正範囲、文体、出力形式を優先します。新規執筆や構成・論旨の整理には `natural-japanese`、原文の意味や言い切りの強さを保った局所修正には `yomiyasu` のように、依頼に合わせて担当スキルを使い分けます。そのうえで執筆ワーカーは共通のチェックリストに沿って、読者に伝わる表現や書き手の語彙を保ちながら、箇条書きの階層構造などを整えて指定されたファイルへ下書きを出力します。
+執筆ワーカーはまず `shunk031-writing-gemini-japanese` を読んだうえで、筆者のスキル集にある振り分け用スキル `shunk031-writing-router` を使って担当スキルを選びます。振り分けでは、利用者が指定した修正範囲、文体、出力形式を優先します。新規執筆や構成・論旨の整理には `natural-japanese`、原文の意味や言い切りの強さを保った局所修正には `yomiyasu` のように、依頼に合わせて担当スキルを使い分けます。そのうえで執筆ワーカーは共通のチェックリストに沿って、読者に伝わる表現や書き手の語彙を保ちながら、箇条書きの階層構造などを整えて指定されたファイルへ下書きを出力します。
 
 ## 3. 自動チェックと内容の確認
 
