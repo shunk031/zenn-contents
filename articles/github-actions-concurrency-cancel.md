@@ -3,7 +3,8 @@ title: "コーディングエージェント運用の小ネタ: GitHub Actions �
 emoji: "⚙️"
 type: "tech"
 topics: ["githubactions", "ci", "codingagent"]
-published: false
+published: true
+published_at: "2026-12-08 09:00"
 ---
 
 日々のコーディングエージェント運用で役立つ小ネタを紹介します。エージェントが短い間隔でプッシュを重ねると、同じプルリクエストで古い実行が重なります。その結果、不要になった継続的インテグレーション (Continuous Integration; CI) が GitHub Actions の利用時間を消費し続けます。ワークフローに最小限の `concurrency` を足すと、新しいプッシュ時に古い実行を自動キャンセルできます。
