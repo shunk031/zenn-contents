@@ -187,6 +187,9 @@ section.debug-layout > blockquote img { width: 1284px; max-width: none; }
 > ![Figure 1: 枠の右端がスライド外へ出る](assets/placeholder.svg)
 >
 > Figure from [[Kitada+ arXiv’18](https://arxiv.org/abs/1809.02568)]: 提案する分類システム
+
+- ぞうの卵はおいしいぞう。
+- ぞうの卵はおいしいぞう。
 ```
 
 ![](/images/marp-paper-reading-slides/layout-debug.png)
