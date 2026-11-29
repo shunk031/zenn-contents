@@ -3,7 +3,8 @@ title: "コーディングエージェント運用の小ネタ: caffeinate で M
 emoji: "☕"
 type: "tech"
 topics: ["macos", "cli", "codingagent"]
-published: false
+published: true
+published_at: "2026-12-10 09:00"
 ---
 
 日々のコーディングエージェント運用で見つけた小さな工夫をメモとして残します。Mac のターミナルでコーディングエージェントに長めの作業を任せていると、キーボードやマウスから手を離したあいだに Mac がアイドルスリープへ入ってしまうことがあります。そんなときは、macOS に標準で備わっている `/usr/bin/caffeinate` コマンドを起動コマンドの先頭に付けるだけで、実行中のアイドルスリープを防げます。
