@@ -382,6 +382,9 @@ function reportShortParagraphs(file, text, lines) {
   for (let index = 0; index < blocks.length; index += 1) {
     const block = blocks[index];
     if (block.type !== "paragraph" || block.sentences.length > 2 || opening.has(block)) continue;
+    const previous = blocks[index - 1];
+    if (previous?.type === "image" && previous.line === block.line - 1
+      && /^(?:\*(?!\*)[^*]+\*(?!\*)|_(?!_)[^_]+_(?!_))$/.test(block.text)) continue;
     const next = blocks[index + 1];
     if (isLeadInParagraph(block, next)) continue;
     report(
