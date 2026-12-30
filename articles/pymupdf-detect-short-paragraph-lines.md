@@ -63,7 +63,7 @@ https://pymupdf.readthedocs.io/en/latest/app1.html
 
 ## 実装
 
-Python スクリプトは次のとおりです。検出した行のページ番号、文字列、行幅の比率を出力し、該当箇所を赤枠で囲んだ PDF を別ファイルに保存します。元の PDF は変更しません。
+例えば Python だと、以下のように実装できそうです。検出した行のページ番号、文字列、行幅の比率を出力し、該当箇所を赤枠で囲んだ PDF を別ファイルに保存します。元の PDF は変更しません。
 
 ```python:check_runts.py
 import sys
