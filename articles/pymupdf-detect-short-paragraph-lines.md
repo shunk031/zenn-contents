@@ -105,8 +105,4 @@ uv run --with pymupdf python check_runts.py paper.pdf checked.pdf
 Page 1: 'can.' (7.7%)
 ```
 
-## 注意点
-
-PDF 内のテキストブロックと LaTeX の段落は必ずしも一致しません。数式や図表のキャプションなどが誤検出される場合や、段落が複数のブロックに分かれて検出できない場合があります。検出した箇所を確認し、文章を短くできるか判断してください。
-
 [^runt]: [Common typographic issues – Typefi Support](https://help.typefi.com/hc/en-us/articles/360003700755-Common-typographic-issues)
