@@ -1,5 +1,5 @@
 ---
-title: "PyMuPDF で LaTeX 論文の段落末尾に残る短い行を検出する"
+title: "LaTeX 論文の runt line (段落末尾の短い行) を PyMuPDF で検出する"
 emoji: "📄"
 type: "tech"
 topics:
@@ -12,7 +12,7 @@ published: false
 
 ## 背景
 
-ページ数に制限のある論文を書いていると、段落の最終行に数文字だけ残ることがあります。文章を少し短くするだけで 1 行分のスペースを節約できますが、PDF を目視で確認するのは手間がかかります。行幅を超えてはみ出す `Overfull \hbox` とは異なり、通常のコンパイルでは警告されません。こうした短い行の候補を Python で検出し、PDF 上に赤枠で表示してみます。
+組版では、段落の最終行に短い単語やその一部だけが残った行を runt (runt line)[^runt] と呼びます。ページ数に制限のある論文では、文章を少し短くするだけで 1 行分のスペースを節約できますが、PDF を目視で確認するのは手間がかかります。行幅を超えてはみ出す `Overfull \hbox` とは異なり、通常のコンパイルでは警告されません。runt line の候補を Python で検出し、PDF 上に赤枠で表示してみます。
 
 ```html-embed
 <svg viewBox="0 0 340 163" width="100%" role="img" aria-label="2段組のPDFと、短い段落末尾行を赤枠で囲ったPDFの模式図">
@@ -108,3 +108,5 @@ Page 1: 'can.' (7.7%)
 ## 注意点
 
 PDF 内のテキストブロックと LaTeX の段落は必ずしも一致しません。数式や図表のキャプションなどが誤検出される場合や、段落が複数のブロックに分かれて検出できない場合があります。検出した箇所を確認し、文章を短くできるか判断してください。
+
+[^runt]: [Common typographic issues – Typefi Support](https://help.typefi.com/hc/en-us/articles/360003700755-Common-typographic-issues)
