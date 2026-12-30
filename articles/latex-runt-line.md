@@ -7,7 +7,7 @@ topics:
   - "python"
   - "pymupdf"
   - "pdf"
-published: false
+published: true
 ---
 
 こんにちは [@shunk031](https://twitter.com/shunk031) です。LaTeX で論文を書いていると、段落の最終行に 2〜3 文字だけ残ってしまうことがあります。ページ数に制限のある論文だと、たった数文字のために 1 行分の紙面を使ってしまうのはもったいないですよね。
