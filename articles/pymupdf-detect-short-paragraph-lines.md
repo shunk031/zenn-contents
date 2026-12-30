@@ -1,5 +1,5 @@
 ---
-title: "LaTeX 論文の runt line (段落末尾の短い行) を PyMuPDF で検出する"
+title: "LaTeX 論文のたった数文字の改行 (Runt Line) を許さない"
 emoji: "📄"
 type: "tech"
 topics:
