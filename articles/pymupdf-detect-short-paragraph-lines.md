@@ -105,4 +105,8 @@ uv run --with pymupdf python check_runts.py paper.pdf checked.pdf
 Page 1: 'can.' (7.7%)
 ```
 
+## まとめ
+
+論文のページ制限を数行だけ超えているときは、runt line がある段落から見直したいところです。数語を削ったり表現を短くしたりするだけで、1 行分の紙面を確保できることがあります。論文の提出前に、今回のスクリプトを走らせてみるとよさそうですね。
+
 [^runt]: [Common typographic issues – Typefi Support](https://help.typefi.com/hc/en-us/articles/360003700755-Common-typographic-issues)
