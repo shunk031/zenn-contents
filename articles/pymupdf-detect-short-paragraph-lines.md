@@ -12,7 +12,7 @@ published: false
 
 こんにちは [@shunk031](https://twitter.com/shunk031) です。LaTeX で論文を書いていると、段落の最終行に 2〜3 文字だけ残ってしまうことがあります。ページ数に制限のある論文だと、たった数文字のために 1 行分の紙面を使ってしまうのはもったいないですよね。
 
-組版では、短い単語やその一部だけが段落の最終行に残った行を runt (runt line)[^runt] と呼びます。行のはみ出しを知らせる `Overfull \hbox` とは異なり、通常のコンパイルでは警告されません。PDF を目視で探すのも地味に面倒なので、Python で runt line の候補を検出し、赤枠を付けてみました。
+組版では、短い単語やその一部だけが段落の最終行に残った行を runt (runt line)[^runt] と呼びます。runt line は通常のコンパイルでは警告されません。PDF を目視で探すのも地味に面倒なので、Python で runt line の候補を検出し、赤枠を付けてみました。
 
 ```html-embed
 <svg viewBox="0 0 340 163" width="100%" role="img" aria-label="2段組のPDFと、短い段落末尾行を赤枠で囲ったPDFの模式図">
@@ -55,7 +55,7 @@ https://ctan.org/pkg/lua-typo
 
 ## 検出方法
 
-PDF のテキストと座標を取得できる Python ライブラリの PyMuPDF を使えば、LaTeX エンジンを変更する必要はありません。`page.get_text("dict")` でページ内のテキストをブロック、行、スパン (同じ書式の連続した文字列) の階層で取得できます。各行の外接矩形 (`bbox`) から、文字列の横幅を計測できます。
+PDF のテキストと座標を取得できる Python ライブラリの PyMuPDF を使えば、LaTeX エンジンを変更する必要はありません。`page.get_text("dict")` でページ内のテキストをブロック単位で取得できます。ブロック内の行は、スパン (同じ書式の連続した文字列) で構成されます。各行の外接矩形 (`bbox`) から、文字列の横幅を計測できます。
 
 https://pymupdf.readthedocs.io/en/latest/app1.html
 
@@ -63,7 +63,7 @@ https://pymupdf.readthedocs.io/en/latest/app1.html
 
 ## 実装
 
-例えば Python だと、以下のように実装できそうです。検出した行のページ番号、文字列、行幅の比率を出力し、該当箇所を赤枠で囲んだ PDF を別ファイルに保存します。元の PDF は変更しません。
+例えば Python だと、以下のように実装できそうです。検出した文字列をページ番号や行幅の比率とともに出力します。該当箇所を確認できるように、赤枠で囲んだ PDF も別ファイルに保存します。元の PDF は変更しません。
 
 ```python:check_runts.py
 import sys
